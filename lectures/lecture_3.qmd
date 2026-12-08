@@ -1,136 +1,146 @@
 ---
 title: STA1005 - Quantitative Research Methods
-subtitle: "Lecture 3: Collect, Clean, and Transform Data"
+subtitle: "Lecture 3: Collect, Clean, and Transform Data<br>with {{< fa brands r-project >}} & {{< fa robot >}}"
 author: "Damien Dupré | DCU Business School"
 format:
   revealjs:
     theme: theme/metropolis.scss
     highlight-style: zenburn
     slide-number: true
+    code-line-numbers: false
+    copycode:
+      button: "hover"
 title-slide-attributes:
     data-background-iframe: theme/flow-field/index.html
     
 knitr: 
   opts_chunk:
     fig.align: center
+revealjs-plugins:
+  - copycode
 ---
 
 ```{r}
+#| label: setup
+#| message: false
+#| warning: false
+
 library(countdown)
 library(fontawesome)
+library(here)
+library(janitor)
 library(kableExtra)
-library(tidyverse)
 library(knitr)
+library(patchwork)
+library(psych)
+library(readxl)
+library(scales)
+library(tidyverse)
+
+options(scipen = 999)
+opts_chunk$set(
+  echo = FALSE,
+  message = FALSE,
+  warning = FALSE,
+  fig.align = "center",
+  fig.retina = 3
+)
+
+organisation_beta <- read_csv(here("data/organisation_beta.csv"))
+organisation_alpha <- read_excel(
+  here("data/organisation_alpha.xlsx"),
+  sheet = "list_employees_2020"
+)
+salary_2017 <- read_excel(
+  here("data/organisation_alpha.xlsx"),
+  sheet = "salary_2017"
+)
+chess_llm <- read_csv(here("data/chess_llm.csv"))
 ```
 
-## Always Prepare the Data
+## Always Prepare the Data {.smaller}
 
-**To efficiently perform any kind of analysis on data, it is essential to format the data file in the most suitable way.**
+**To perform any statistical analysis efficiently, the data file must be formatted properly and reproducibly.**
 
 To do so, 3 steps are required:
 
 1. Understanding how data have been collected
 2. Cleaning the data from any noise
-3. Transforming the data in order to obtain the relevant variables 
+3. Transforming the data to obtain the relevant variables
+
+```{mermaid}
+flowchart LR
+  A[Collect] --> B[Clean]
+  B --> C[Transform]
+  C --> D[Analyse<br>Lectures 4 to 6]
+```
+
+::: {.callout-note}
+## Plan for this session: Concept first, code second
+- **Part 1 (Concepts):** Data collection, scales, validity and reliability, cleaning, tidy data, and the 5 key transformations.
+- **Part 2 (Code in R & AI):** Doing every step reproducibly in Posit Cloud, supported by AI, instead of Excel or Jamovi.
+:::
+
+# Part 1: Data Preparation Concepts {background="#43464B"}
 
 # 1. Collecting Data
 
-## Data Everywhere
-
-```{r}
-include_graphics("https://www.memesmonkey.com/images/memesmonkey/f1/f1a0708d5337e2afa78b515520c6c5fd.jpeg")
-```
+## Data Everywhere {.smaller}
 
 What are Big Data?
 
-- In general {{< fa circle-right >}} Spreadsheets that are too large or too complex to be handled by conventional tools
-- For me {{< fa circle-right >}} Spreadsheets that are larger than Microsoft Excel’s Limits (2016)
-    - Total number of rows: 1,048,576 rows
-    - Total number of columns: 16,384 columns
+- In general {{< fa circle-right >}} Datasets too large or complex to be handled by conventional tools
+- In practice {{< fa circle-right >}} Spreadsheets larger than Microsoft Excel's limits (1,048,576 rows × 16,384 columns)
 
-## Collecting Data
-
-A tool is required to collect data, but there are tools to measure anything:
-
-:::: {layout="[1,1]"}
+:::: {layout="[1.05,0.95]"}
 ::: {#first-column}
+There are tools to measure anything:
 
 - Naturalistic Objects
 - Economic Status
 - Social Events
 - Psychological States
-- ...
 
+::: {.callout-note}
+## Even on small data
+Point-and-click edits in spreadsheets leave no record of what was changed. Code keeps every step **explicit and reproducible**.
+:::
 :::
 
 ::: {#second-column}
-
 ```{r}
+#| out-width: "80%"
 include_graphics("https://i.imgflip.com/3jtxnx.jpg")
 ```
 :::
 ::::
 
-## Focus on Psychometric Scales
+## Focus on Psychometric Scales {.smaller}
 
-**A psychometric scale is a series of questions (items) used to measure a latent variable**
+**A psychometric scale is a series of questions (items) used to measure a latent variable.**
 
 **A score has to be calculated** from all the items to produce the variable to analyse:
 
-- Average of all items (equal contribution to the latent variable score)
-- Factor analysis (unequal contribution to the latent variable score)
+- **Average of all items** (equal contribution to the latent variable score)
+- **Factor analysis** (unequal contribution to the latent variable score)
 
-## Focus on Psychometric Scales
+A scale should have been **validated by its authors** (do not change its items or response range). To be analysed, a scale requires that:
 
-**A scale should have been validated** by its authors: 
-
-- Don't change the items except when possible
-- Don't change items' range of possibilities
-
-To be analysed, **a scale has some requirements**:
-
-- All the items must have the same range of possibilities/modalities
-- All the items must be analysed in the same direction
-- All the items must correlate together (scale reliability)
-- A unique theoretical construct score has to be calculated from all the items
-
-## Focus on Psychometric Scales
-
-Online Survey Software are replacing the paper-pencil method. Here is a list of some:
-
-- Google Form (from your google drive, DCU hosted)
-- Qualtrics (<https://dcusurveys.qualtrics.com/> DCU account)
-- Survey Monkey (<https://www.surveymonkey.com/>, NOT FREE)
-- LimeSurvey (<https://www.limesurvey.org/>, NOT FREE)
-- Zoho (<https://www.zoho.com>, NOT FREE)
-- Gorilla Experiment (<https://gorilla.sc>, NOT FREE)
-
-## Focus on Psychometric Scales
-
-::: {.callout-important}
-## Warning
-
-- Always ask for age and gender in a survey
-- Participant recruitment by list of contact/email has between 15% and 10% of answer rate
-:::
-
-Platforms to find and reward participants:
-
-- Amazon MTurk (<https://www.mturk.com/> mainly US and India)
-- Prolific Academic (<https://www.prolific.co/> worldwide)
-- Qualtrics (<https://www.qualtrics.com/uk/research-services/online-sample/>)
-- Survey Monkey (<https://www.surveymonkey.com/mp/find-survey-participants/>)
+- All items share the **same range of possibilities/modalities**
+- All items are coded in the **same direction** (reverse-code negatively worded items first)
+- All items **correlate together** (scale reliability)
+- A **unique construct score** is computed from all items
 
 ## Latent Variables
 
-Scale to measure the **"Perceived Ease-of-use" of MS EXCEL** in 4 items were measured from 1 "totally disagree" to 7 "totally agree":
+Example: measuring **"Perceived Ease-of-use" of R** with 4 items from 1 *"totally disagree"* to 7 *"totally agree"*:
 
-:::: {layout="[0.7,0.3]"}
+:::: {layout="[0.65,0.35]"}
 ::: {#first-column}
-- **q1.** I think learning MS EXCEL is easy
-- **q2.** Understanding MS EXCEL is easy
-- **q3.** I am good at using MS EXCEL
-- **q4.** I think using MS EXCEL is easy
+- **q1.** I think learning R is easy
+- **q2.** Understanding R is easy
+- **q3.** I am good at using R
+- **q4.** I think using R is easy
 :::
 
 ::: {#second-column}
@@ -142,149 +152,282 @@ digraph rmarkdown {
   graph [rankdir = RL]
   
   node [shape = oval]
-  "Perceived Ease-of-use\nof MS EXCEL"
+  "Perceived Ease-of-use\nof R"
   
   node [shape = box]
   q1; q2; q3; q4
   
-  "Perceived Ease-of-use\nof MS EXCEL" -> {q1 q2 q3 q4}   
+  "Perceived Ease-of-use\nof R" -> {q1 q2 q3 q4}   
 }
 ```
 :::
 ::::
 
-## Latent Variables
+## From Items to a Construct Score
 
-Here are the results with 3 students. The score of the "Perceived Ease-of-use of MS EXCEL" latent variable is calculated using the average of all items.
+Each respondent answers all items, and the latent variable score (`peo_score`) is calculated as their average:
+
+:::: {style="display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 1.2rem; align-items: center;"}
+::: {}
+```{r}
+peou_answers <- tribble(
+  ~student,  ~q1, ~q2, ~q3, ~q4,
+  "Sinead",    7,   5,   7,   7,
+  "Patrick",   5,   4,   6,   6,
+  "Damien",    3,   1,   2,   3
+)
+
+peou_answers |>
+  rowwise() |>
+  mutate(peo_score = mean(c_across(q1:q4))) |>
+  ungroup() |>
+  kable(digits = 2)
+```
+:::
+
+::: {}
+```{r}
+#| fig-width: 5.8
+#| fig-height: 3.7
+peou_long <- peou_answers |>
+  pivot_longer(q1:q4, names_to = "item", values_to = "answer")
+
+item_labels <- peou_long |>
+  group_by(student, answer) |>
+  summarise(items = paste(item, collapse = ", "), .groups = "drop")
+
+peou_scores <- peou_long |>
+  group_by(student) |>
+  summarise(peo_score = mean(answer)) |>
+  mutate(label = paste0("mean = ", sprintf("%.2f", peo_score)))
+
+ggplot(peou_long, aes(x = answer, y = factor(student, levels = c("Damien", "Patrick", "Sinead")))) +
+  geom_point(size = 3.5, colour = "#6c757d") +
+  geom_text(data = item_labels, aes(label = items), nudge_y = 0.25, size = 3.8, colour = "#23373b") +
+  geom_point(data = peou_scores, aes(x = peo_score), shape = 18, size = 6, colour = "#eb811b") +
+  geom_text(data = peou_scores, aes(x = peo_score, label = label), nudge_y = -0.3, size = 3.8, fontface = "bold", colour = "#eb811b") +
+  scale_x_continuous(limits = c(0.6, 7.8), breaks = 1:7) +
+  labs(x = "Item answer (1 = totally disagree, 7 = totally agree)", y = NULL) +
+  theme_minimal(base_size = 14)
+```
+:::
+::::
+
+## Reverse Coding Negative Items
+
+Suppose the scale also includes **"q5. I find R confusing"** (1 to 7). Agreeing with `q5` means R is *not* easy to use, so it runs in the opposite direction to `q1` to `q4`.
+
+Before averaging, **flip the numbers upside down** so that 1 becomes 7 and 7 becomes 1.
+
+::: {.callout-note}
+## The shortcut is simple
+
+**Take the highest possible score, add 1, and subtract the answer** (on a 1 to 7 scale, `8 - answer`; on a 1 to 5 scale, `6 - answer`):
 
 ```{r}
-tribble(
-  ~employee, ~q1, ~q2, ~q3, ~q4,
-  "Sinead",   7,  5,   7,   7,
-  "Patrick",   5,  4,   6,   6, 
-  "Damien",   3,  1,   2,   3
-) |> 
-  rowwise() |> 
-  mutate(peo_score = mean(c(q1, q2, q3, q4))) |> 
-  kable()
+#| fig-height: 1
+reversed_answers <- tibble(answer = 1:7) |>
+  mutate(reversed = 8 - answer, highlighted = answer == 2)
+
+ggplot(reversed_answers, aes(x = answer)) +
+  geom_segment(
+    aes(xend = answer, y = 0.78, yend = 0.24, colour = highlighted),
+    linewidth = 1.1,
+    arrow = arrow(length = unit(0.16, "cm"), type = "closed")
+  ) +
+  geom_text(aes(y = 1, label = answer), size = 5.5, fontface = "bold") +
+  geom_text(aes(y = 0, label = reversed), size = 5.5, fontface = "bold") +
+  annotate("text", x = 0.3, y = c(1, 0), label = c("raw answer", "reversed"), hjust = 1, size = 4.5, fontface = "bold", colour = "#23373b") +
+  annotate("text", x = 2, y = -0.36, label = "8 - 2 = 6", size = 4.3, fontface = "bold", colour = "#eb811b") +
+  scale_colour_manual(values = c(`FALSE` = "#8a9499", `TRUE` = "#eb811b"), guide = "none") +
+  scale_x_continuous(limits = c(-1.5, 7.5)) +
+  scale_y_continuous(limits = c(-0.55, 1.18)) +
+  theme_void()
 ```
+:::
 
-## Validity and Reliability
+## Validity and Reliability {.smaller}
 
-**Validity = is my variable measuring the construct that I think I am measuring?**
+:::: {layout="[1,1]"}
+::: {}
+### Validity
+*Is my variable measuring the construct I think I am measuring?*
 
-- Does the measurement make sense? 
-- Would the results be reproduced with another scale measuring the same latent variable?
-- Are the results correlated to latent variables that are related?
+- Does the measurement make sense?
+- Does it agree with other scales of the same construct?
+- Tested **only when a scale is created** (not needed for validated scales)
 
-Validity test is only performed when a scale is created (no need for existing scales)
+### Reliability
+*Consistency of items inside a measurement*
 
-## Validity and Reliability
+- Test-retest, inter-rater, or inter-item correlation (**Cronbach's alpha**)
+- Tested **every time a scale is used** (with Cronbach's alpha)
+:::
 
-**Reliability = consistency of items inside a measurement**
-
-- Test-retest reliability
-- Inter-rater reliability
-- Correlation inter-item (Cronbach's alpha)
-
-Reliability test is performed every time a scale is used but only using Cronbach's alpha
-
-## Validity and Reliability
-
+::: {}
 ```{r}
 include_graphics("https://www.publichealthnotes.com/wp-content/uploads/2018/08/560px-Reliability_and_validity.svg_.png")
 ```
+:::
+::::
 
-## Survey Example {.smaller}
+## Why Reliability Matters: A Real Example {.smaller}
 
-**Perceived Usefulness:**
+In `organisation_alpha.xlsx`, items `q1` to `q9` (1 to 5 scale) measure job satisfaction. Without checking reliability first, reverse-coded items (`q4`, `q5`, `q8`, `q9`) ruin the score:
 
-- *(PU1)* Using MS EXCEL would improve my performance in statistical analysis 
-- *(PU2)* Using MS EXCEL would increase my productivity in statistical analysis
-- *(PU3)* Using MS EXCEL would enhance my effectiveness in statistical analysis
-- *(PU4)* Using MS EXCEL would make it easier for me to engage in statistical analysis 
-- *(PU5)* I think using MS EXCEL is very useful for me to engage in statistical analysis 
+```{r}
+#| fig-width: 10
+#| fig-height: 4.3
+q_raw <- organisation_alpha |> select(q1:q9)
+q_fixed <- q_raw |> mutate(across(c(q4, q5, q8, q9), ~ 6 - .x))
 
-**Perceived Ease-Of-Use:**
+invisible(capture.output({
+  a_raw <- suppressMessages(suppressWarnings(psych::alpha(q_raw)$total$raw_alpha))
+  a_fix <- suppressMessages(suppressWarnings(psych::alpha(q_fixed)$total$raw_alpha))
+}))
 
-- *(PEOU1)* I think learning to use MS EXCEL is easy 
-- *(PEOU2)* I think doing what I want via MS EXCEL is easy 
-- *(PEOU3)* I think becoming skilful at using MS EXCEL is easy 
-- *(PEOU4)* I think using MS EXCEL is easy 
-
-**Behavioural Intention:**
-
-- *(BI1)* Assuming I had access to MS EXCEL, I intend to use it 
-- *(BI2)* Given that I had access to MS EXCEL, I predict that I would use it 
-
-## Survey Example
-
-```{dot}
-digraph rmarkdown {
-  graph [rankdir = LR]
-  
-  node [shape = oval]
-  "Perceived Ease-of-use"; "Perceived Usefulness"; "Intention to Use"; "Actual Use"
-  
-  node [shape = box]
-  PU1; PU2; PU3; PU4; PU5; PEOU1; PEOU2; PEOU3; PEOU4; BI1; BI2; AU
-  
-  {PU1 PU2 PU3 PU4 PU5} -> "Perceived Usefulness" [arrowhead = none]
-  {PEOU1 PEOU2 PEOU3 PEOU4} -> "Perceived Ease-of-use" [arrowhead = none]
-  {BI1 BI2} -> "Intention to Use" [arrowhead = none]
-  {AU} -> "Actual Use" [arrowhead = none]
-  
-  "Perceived Usefulness" -> "Intention to Use"
-  "Perceived Ease-of-use" -> {"Perceived Usefulness" "Intention to Use"}
-  "Intention to Use" -> "Actual Use"
-  
-  subgraph {
-      rank = same; "Perceived Usefulness"; "Perceived Ease-of-use";
-  }
-  
-  subgraph {
-      rank = same; PU1; PU2; PU3; PU4; PU5; PEOU1; PEOU2; PEOU3; PEOU4; BI1; BI2;
-  }
-
+make_cor_plot <- function(df, title_txt) {
+  cor(df) |>
+    as.data.frame() |>
+    rownames_to_column("item_1") |>
+    pivot_longer(-item_1, names_to = "item_2", values_to = "r") |>
+    mutate(
+      item_1 = factor(item_1, levels = paste0("q", 1:9)),
+      item_2 = factor(item_2, levels = rev(paste0("q", 1:9)))
+    ) |>
+    ggplot(aes(item_1, item_2, fill = r)) +
+    geom_tile(colour = "white") +
+    scale_fill_gradient2(low = "#c0392b", mid = "#f7f7f7", high = "#1f618d", midpoint = 0, limits = c(-1, 1)) +
+    labs(title = title_txt, x = NULL, y = NULL, fill = "r") +
+    coord_equal() +
+    theme_minimal(base_size = 13) +
+    theme(plot.title = element_text(face = "bold", size = 14, hjust = 0.5))
 }
+
+p_raw <- make_cor_plot(q_raw, paste0("Raw items (alpha = ", sprintf("%.2f", a_raw), ")"))
+p_fix <- make_cor_plot(q_fixed, paste0("After reversing q4, q5, q8, q9 (alpha = ", sprintf("%.2f", a_fix), ")"))
+p_raw + p_fix + plot_layout(guides = "collect")
 ```
 
-## Accessing your Data
+In Part 2, you will detect and fix this automatically in R.
 
-From a Google Form
+## Convergent and Discriminant Validity {.smaller}
 
-1. Login Google Account (be sure to use the DCU account)
-2. Go to Drive
-3. Click on your Survey form
-4. Click on Response
-5. Download Response Spreadsheet as .csv
+When creating or adapting a scale, researchers test whether the scale behaves as theory predicts:
 
-From a Qualtrics survey
+:::: {style="display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 1.2rem; align-items: center;"}
+::: {}
+- **Convergent validity**: strong correlation with another scale measuring the same construct.
+- **Discriminant validity**: weak correlation with an unrelated construct.
+- **Construct validity**: items group onto their expected latent factors (Factor Analysis).
 
-1. Login Qualtrics (DCU login/pwd) <https://dcusurveys.qualtrics.com/>
-2. Click on Data & Analysis
-3. Click on Export & Import > Export Data...> CSV (Use numeric values)
+:::
+
+::: {}
+```{r}
+#| fig-width: 5.8
+#| fig-height: 3.7
+set.seed(42)
+n_sim <- 60
+x_base <- rnorm(n_sim, 4, 1)
+sim_val <- bind_rows(
+  tibble(x = x_base, y = 0.82 * x_base + rnorm(n_sim, 0.7, 0.55), panel = "Convergent (same construct, r = 0.85)"),
+  tibble(x = x_base, y = rnorm(n_sim, 4, 1), panel = "Discriminant (unrelated construct, r = 0.04)")
+)
+
+ggplot(sim_val, aes(x, y)) +
+  geom_point(alpha = 0.75, size = 2.2, colour = "#23373b") +
+  geom_smooth(method = "lm", se = FALSE, colour = "#eb811b", linewidth = 1) +
+  facet_wrap(~panel, ncol = 1) +
+  labs(x = "New scale score", y = "Comparison scale score", caption = "Simulated illustration") +
+  theme_bw(base_size = 12) +
+  theme(strip.text = element_text(face = "bold"))
+```
+:::
+::::
+
+::: {.callout-note}
+## Rule of thumb for your PhD
+If you use a published, validated scale, cite its source and check **reliability** (Cronbach's alpha) on your own sample.
+:::
+
+## Online Surveys & Recruitment
+
+:::: {layout="[1,1]"}
+::: {#first-column}
+### Survey Software
+
+- **Google Forms** (DCU account)
+- **Qualtrics** (<https://dcusurveys.qualtrics.com/>, DCU account)
+- SurveyMonkey, LimeSurvey, Zoho, Gorilla *(paid)*
+:::
+
+::: {#first-column}
+### Participant Platforms
+
+- **Prolific** (prolific.com, worldwide)
+- **Amazon MTurk** (mturk.com, mainly US/India)
+- Qualtrics & SurveyMonkey panels
+:::
+::::
 
 ::: {.callout-important}
 ## Warning
 
-- Always save the unmodified raw version of your data on the cloud (e.g., Google Drive, Dropbox, OneDrive, ...)
-- Make sure you can download them as a .csv file.
+- Always ask for **age** and **gender** in a survey (needed for your Method section)
+- Email/contact-list recruitment typically gets a **10% to 15%** response rate
 :::
 
-# 2. Cleaning Data
+## Accessing Your Raw Data
 
-## An Essential Step
+:::: {layout="[1,1]"}
+::: {#first-column}
+### From Google Forms
 
-**Cleaning Data means removing any non-essential feature included in the spreadsheet**
+1. Log in to your DCU Account
+2. Open Drive and click your Survey form
+3. Click **Responses**
+4. Download the response spreadsheet as **`.csv`**
+:::
 
-- If you don't have big data... then use Microsoft Excel! 
+::: {#second-column}
+### From Qualtrics
 
-- If you do have big data, then use R or Python.
+1. Log in at <https://dcusurveys.qualtrics.com/>
+2. Click **Data & Analysis**
+3. **Export & Import > Export Data... > CSV** *(Use numeric values)*
+:::
+::::
 
+::: {.callout-important}
+## Golden Rule of Raw Data
+
+- Always save an **unmodified raw copy** of your data in the cloud (Google Drive, OneDrive, ...)
+- Never edit your raw `.csv` file by hand; **clean and transform it with code instead**.
+:::
+
+# 2. Clean & Tidy Data
+
+## Cleaning Data: An Essential Step
+
+**Cleaning Data means removing any non-essential feature from a raw file so it becomes a clean rectangular table.**
+
+:::: {layout="[1.1,0.9]"}
+::: {#first-column}
+Why clean data **with code** instead of editing cells in Excel?
+
+- Your **raw file stays untouched**
+- Every cleaning step is **recorded in plain text**, so anyone can reproduce it
+- When new data arrive, **run the same script again**
+:::
+
+::: {#second-column}
 ```{r}
+#| out-width: "90%"
 include_graphics("https://miro.medium.com/max/624/1*FAzumPnvzKUDolMG7SNcHw.png")
 ```
+:::
+::::
 
 ## Question from Kareem
 
@@ -306,300 +449,1039 @@ include_img("clean_zoom.jpg")
 include_img("clean_answer.png")
 ```
 
-## Use a Name Convention
+## Use a Naming Convention (snake_case)
 
-An addition to Michael's list would be to transform headers with a proper naming convention
+In addition to Michael's list, give every column a consistent naming convention.
 
-My suggestion is **snake_case**: all small letters and words separated by "_"
+The standard in R is **snake_case**: all lowercase letters, words separated by `_`.
 
 ```{r}
+#| out-width: "60%"
 include_img("name_convention.jpg")
 ```
 
-## To Clean Data ...
+## The 5 Rules to Clean Data
 
-#### 1. Ditch the chart and all non values
-Charts can mess up with other software
+1. **Ditch charts, titles, and non-values**: decorative headers and notes break analysis software
+2. **Column headings in row 1**: keep one single header row with no merged cells
+3. **Columns start at column A**: remove empty rows, stray columns, and footer summaries
+4. **Use a naming convention**: `snake_case` is preferred across every column
+5. **Save as a `.csv` file**: plain-text, universal, and stores one clean table per file
 
-#### 2. Column headings in row 1
-No more than 1 heading row and remove blanks
+## Tidy Data
 
-#### 3. Columns start at column A
-Remove blanks before data
-
-#### 4. Use a naming convention
-snake_case is preferable but any would do
-
-#### 5. Save as .csv file
-Better format and keeps only the current sheet
-
-## {{< fa screwdriver-wrench >}}️ Your Turn! {background="#43464B"}
-
-On the module Loop page, go to "Lecture Data" and download the document called "unicef.xlsx"
-
-**Open and clean the 1st sheet of this file but only until column P, remove all other columns**
+In a **tidy dataset**: each **variable** has its own column, each **observation** has its own row, and each **value** has its own cell.
 
 ```{r}
-countdown(minutes = 15, warn_when = 60)
+#| out-width: "70%"
+include_graphics("https://raw.githubusercontent.com/allisonhorst/stats-illustrations/main/rstats-artwork/tidydata_1.jpg")
 ```
 
-# 3. Transform Data
-
-## Master the Key Transformations
+## Long or Wide?
 
 :::: {layout="[1,1]"}
 ::: {#first-column}
-1. Extension
+#### Long Format *(tidy)*
+Each variable has its own column; more rows.
 
-<br>
-
-2. Reduction
-
-<br>
-
-3. Direction
-
-<br>
-
-4. Aggregation
-
-<br>
-
-5. Combination
+```{r}
+#| out-width: "90%"
+include_img("long_table.png")
+```
 :::
 
 ::: {#second-column}
-```{r}
-#| out-width: 5in
+#### Wide Format
+Values of one variable are spread across several columns.
 
-include_img("key_movements.png")
+```{r}
+#| out-width: "90%"
+include_img("wide_table.png")
 ```
 :::
 ::::
 
-## Extension
+## Wide to Long Visually: chess_llm.csv
 
-**Extension = Create a new column**
+The first two games of `chess_llm.csv` for 3 algorithms: each algorithm column folds into rows of `llm_algorithm` and `n_moves_to_win`.
 
 ```{r}
+#| fig-width: 10
+#| fig-height: 4.3
+llm_shown <- c("GPT-3", "GPT-3.5", "GPT-4")
+llm_fill <- c("GPT-3" = "#d6eaf8", "GPT-3.5" = "#fadbd8", "GPT-4" = "#d5f5e3")
+
+chess_ex <- chess_llm |>
+  slice(1:2) |>
+  select(attempt = attemps, all_of(llm_shown))
+
+chess_ex_long <- chess_ex |>
+  pivot_longer(all_of(llm_shown), names_to = "llm_algorithm", values_to = "n_moves_to_win")
+
+wide_cells <- bind_rows(
+  tibble(column = c("attempt", llm_shown), row = 0, text = c("attempt", llm_shown), group = c(NA, llm_shown), face = "bold"),
+  chess_ex |>
+    mutate(row = row_number(), across(everything(), as.character)) |>
+    pivot_longer(-row, names_to = "column", values_to = "text") |>
+    mutate(row = as.numeric(row), group = if_else(column == "attempt", NA, column), face = "plain")
+) |>
+  mutate(x = c("attempt" = 1, "GPT-3" = 2.2, "GPT-3.5" = 3.4, "GPT-4" = 4.6)[column], width = 1.16)
+
+long_cells <- bind_rows(
+  tibble(column = c("attempt", "llm_algorithm", "n_moves_to_win"), row = 0, text = column, group = NA, face = "bold"),
+  chess_ex_long |>
+    mutate(row = row_number(), group = llm_algorithm, across(c(attempt, n_moves_to_win), as.character)) |>
+    pivot_longer(c(attempt, llm_algorithm, n_moves_to_win), names_to = "column", values_to = "text") |>
+    mutate(group = if_else(column == "attempt", NA, group), face = "plain")
+) |>
+  mutate(
+    x = c("attempt" = 7, "llm_algorithm" = 8.65, "n_moves_to_win" = 10.65)[column],
+    width = c("attempt" = 1.16, "llm_algorithm" = 2.0, "n_moves_to_win" = 2.0)[column]
+  )
+
+table_cells <- bind_rows(wide_cells, long_cells) |>
+  mutate(
+    y = -row,
+    fill = case_when(!is.na(group) ~ llm_fill[group], row == 0 ~ "#eef1f2", TRUE ~ "white")
+  )
+
+ggplot(table_cells) +
+  geom_tile(aes(x = x, y = y, width = width, fill = fill), height = 0.88, colour = "#9aa5ab", linewidth = 0.6) +
+  geom_text(aes(x = x, y = y, label = text, fontface = face), size = 4) +
+  scale_fill_identity() +
+  annotate("text", x = 0.45, y = 0.85, label = "Wide: 1 column per algorithm", hjust = 0, fontface = "bold", size = 4.5, colour = "#23373b") +
+  annotate("text", x = 6.45, y = 0.85, label = "Long: 1 row per game and algorithm", hjust = 0, fontface = "bold", size = 4.5, colour = "#23373b") +
+  scale_x_continuous(limits = c(0.35, 11.75)) +
+  scale_y_continuous(limits = c(-6.5, 1.25)) +
+  theme_void()
+```
+
+Which table is the most suitable to test the following hypothesis?
+
+> The average number of moves to win at a chess game is different for at least 1 of the LLM algorithms
+
+# 3. The 5 Key Transformations
+
+## Extension, Reduction, and Direction
+
+:::: {layout="[1,1,1]"}
+::: {#first-column .center}
+**1. Extension**
+
+Create a new variable (e.g., a scale score or recoded column).
+
+```{r}
+#| out-width: "95%"
 include_img("extension_img.png")
 ```
+:::
 
-In MS Excel:
+::: {#second-column .center}
+**2. Reduction**
 
-  - First row is row name (name convention)
-  - Second row is the function (starts with = sign)
-  - Following rows are applying the function (double click bottom right corner of the cell)
-
-## Excel Functions
-
-#### For numeric values
-  - Numeric operator ( + - / *)
-  - $ (freeze row and/or column)
-  - COUNT(), MIN(), MAX(), SUM(), AVERAGE(), STDEV()
-
-#### For character strings
-  - LEFT()
-  - CONCAT()
-
-#### Extra function
-  - IF(condition, value if true, value if false)
-  - IFS(condition 1, value if 1 true, condition 2, value if 2 true, ...)
-
-## Reduction
-
-**Reduction = Keep only certain values**
+Keep only the rows or columns needed for your analysis.
 
 ```{r}
+#| out-width: "95%"
 include_img("reduction_img.png")
 ```
-
-In MS Excel:
-
-  - Select header row
-  - In Data tab, use Filter
-  - Click the drop-down arrow for the column you want to filter
-  - Choose values to filter
-
-## Excel Filters
-
-::: {.callout-important}
-## Warning
-
-- Rows already filtered have a row index coloured in blue
-- Copy-Paste filtered table in a new document if you want to work only on these values
 :::
 
+::: {#third-column .center}
+**3. Direction**
+
+Arrange rows from lowest to highest or highest to lowest.
+
 ```{r}
-#| fig.cap: "Example of data filtered by the column Country to keep only values corresponding to USA"
-include_graphics("https://www.excel-easy.com/data-analysis/images/filter/filter-result.png")
-```
-
-## Direction
-
-**Direction = Arrange Row Order**
-
-:::: {layout="[1,1]"}
-::: {#first-column}
-In MS Excel:
-
-- Select table
-- In Data tab, use Sort
-- Choose column to sort and how to sort
-:::
-
-::: {#second-column}
-```{r}
+#| out-width: "95%"
 include_img("direction_img.png")
 ```
 :::
 ::::
 
-::: {.callout-important}
-## Warning
+## Aggregation and Combination
 
-- Be careful of taking into account all the table (all rows & all columns)
-- Double check if all columns changed!
-:::
+:::: {layout="[1,1]"}
+::: {#first-column .center}
+**4. Aggregation**
 
-## Aggregation
+Compute summary statistics (means, counts, SDs) for each group.
 
-**Aggregation = Summary of Column**
-
-In MS Excel:
-
-  - Simple = use function at the end of a table
-  - Complex = use pivot table
-  
 ```{r}
+#| out-width: "40%"
 include_img("aggregation_img.png")
 ```
+:::
 
-## Pivot Table in Excel
+::: {#second-column .center}
+**5. Combination**
 
-1. Select data
-2. In Insert, use Pivot Table
-3. Drag columns to sort by row/column
-4. Choose value column to be aggregated
-5. Choose type of aggregation
+Join two tables using a shared identifier column (e.g., `employee_code`).
 
-If you want to use the Pivot Table for further analysis:
-
-- Copy-Paste it in another document
-- Paste as value (removes dynamic link)
-
-## Combination
-
-**Combination = Join two tables**
-
-In MS Excel:
-
-  - One Column = vlookup function
-  - Multiple Columns = Power Query (Windows only)
-  
 ```{r}
+#| out-width: "90%"
 include_img("combination_img.png")
 ```
+:::
+::::
 
-`=VLOOKUP(value, table, col_index, [range_lookup])`
+::: {.callout-note}
+## From Concepts to Code
+You could perform all of these steps by clicking in Excel or Jamovi, leaving no record of what was changed. In Part 2, we do every single one reproducibly in **{{< fa brands r-project >}} (via Posit Cloud), supported by AI**.
+:::
 
-- **value**: Value to look for in the first column of a table
-- **table**: Table from which to retrieve a value
-- **col_index**: Column in the table from which to retrieve a value
-- **range_lookup**: TRUE = approximate vs. FALSE = exact match
+# Part 2: Reproducible Data Prep in {{< fa brands r-project >}} & AI {background="#43464B"}
+
+# 4. Getting Started with {{< fa brands r-project >}}, Posit Cloud & AI
+
+## Why {{< fa brands r-project >}} (Instead of Excel and Jamovi)? {.smaller}
+
+:::: {style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.2rem; align-items: center;"}
+::: {}
+Modern data science uses free and open-source languages (**{{< fa brands python >}}** and **{{< fa brands r-project >}}**) rather than proprietary software (SPSS, Stata, SAS) or manual menus.
+
+Why we start with **{{< fa brands r-project >}}** in STA1005:
+
+1. **Reproducible**: every cleaning and transformation step is saved as code rather than manual clicks
+2. **Built for statistics and papers**: advanced statistical packages and Quarto publishing
+3. **Readable with AI**: clear `tidyverse` verbs that AI writes accurately and you can check line by line
+4. **Free and open**: supported by an active community
+
+#### So let's useR!
+:::
+
+::: {}
+```{r}
+#| out-width: "100%"
+include_graphics("https://raw.githubusercontent.com/allisonhorst/stats-illustrations/main/rstats-artwork/r_first_then.png")
+```
+
+::: {style="font-size: 55%; text-align: center; color: #555;"}
+Artwork by @allison_horst
+:::
+:::
+::::
+
+## What are {{< fa brands r-project >}} and RStudio?
+
+First-time users often confuse the two:
+
+- **{{< fa brands r-project >}}** is the name of the programming language (**the car's engine**)
+- **RStudio** is the interface where you write and run {{< fa brands r-project >}} code (**the car's dashboard**)
+
+:::: {layout="[1,1]"}
+::: {#first-column}
+{{< fa brands r-project >}}: The engine
+
+```{r}
+#| out-width: "85%"
+include_img("car_motor.jpeg")
+```
+:::
+
+::: {#second-column}
+RStudio: The dashboard
+
+```{r}
+#| out-width: "85%"
+include_img("car_dashboard.jpeg")
+```
+:::
+::::
+
+## Time to Enter...
+
+```{r}
+#| out-width: "85%"
+include_img("the_matrix.gif")
+```
+
+## Posit Cloud: RStudio in Your Browser
+
+:::: {layout="[1,1]"}
+::: {#first-column}
+No local installation is required. In your web browser, go to <https://posit.cloud/>:
+
+1. **Sign up** for a free account
+2. In your workspace, click **New Project > New RStudio Project**
+:::
+
+::: {#second-column}
+```{r}
+include_graphics("https://miro.medium.com/max/1400/1*JBHNRwGr3ZiyBzYWpvH6zg.png")
+```
+:::
+::::
+
+::: {.callout-tip}
+## Copy code from these slides
+Open <https://damien-dupre.github.io/STA1005/lectures/lecture_3> in another tab and hover over any code block to copy it.
+:::
+
+## The 4 Panes of RStudio {.smaller}
+
+:::: {layout="[1,1]"}
+::: {#first-column}
+When you open a new script (`File > New File > R Script`), RStudio shows 4 panes:
+
+- **Code Editor** *(top-left)*: where you write and **save** your `.R` script
+- **Console** *(bottom-left)*: runs code, prints results and status (`>` ready, `+` incomplete; press <kbd>Esc</kbd>)
+- **Environment** *(top-right)*: lists all loaded data objects (rows & columns)
+- **Files / Plots / Packages / Help** *(bottom-right)*: uploads, charts, packages, and `?` help
+:::
+
+::: {#second-column}
+```{r}
+#| out-width: "100%"
+include_img("rstudio_panes.png")
+```
+:::
+::::
+
+::: {.callout-warning}
+## The Console doesn't save!
+Always write your code in an **R script (`.R`)** in the Code Editor, never directly in the Console.
+:::
+
+## Running Code in an {{< fa brands r-project >}} Script {.smaller}
+
+:::: {style="display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 1.2rem; align-items: start;"}
+::: {}
+Create a script with **File > New File > R Script**.
+
+Place your cursor on a line (or highlight several lines) and press:
+
+- <kbd>Ctrl</kbd> + <kbd>Enter</kbd> *(Windows)*
+- <kbd>Cmd</kbd> + <kbd>Enter</kbd> *(Mac)*
+- Or click the **Run** button
+
+```{r}
+#| echo: true
+# Lines starting with # are comments
+1 + 1
+paste("R", "is", "reproducible")
+```
+:::
+
+::: {}
+```{r}
+#| out-width: "100%"
+include_img("rstudio_run.gif")
+```
+:::
+::::
+
+## R Packages: Apps for Your Phone
+
+R packages extend the functionality of {{< fa brands r-project >}}, like apps you download onto a mobile phone:
+
+:::: {layout="[1,1]"}
+::: {#first-column}
+{{< fa brands r-project >}} = a new phone
+
+```{r}
+#| out-width: "75%"
+include_img("phone_design.jpeg")
+```
+:::
+
+::: {#second-column}
+R packages = apps you install
+
+```{r}
+#| out-width: "75%"
+include_img("phone_apps.jpeg")
+```
+:::
+::::
+
+## R Packages: Apps for Your Phone
+
+### **Install once** per project: 
+
+```{r}
+#| echo: true
+#| eval: false
+install.packages(c("tidyverse", "janitor", "psych"))
+```
+
+### **Load every session** at the top of your script: 
+
+```{r}
+#| echo: true
+#| eval: false
+library(tidyverse)
+library(readxl)
+library(janitor)
+library(psych)
+```
+
+
+## Functions, Objects, and Values
+
+**Functions** take inputs (arguments) and return an output:
+
+```{r}
+#| echo: true
+seq(from = 1, to = 10)
+```
+
+**Objects** are named boxes created with `<-` (use `snake_case` names):
+
+```{r}
+#| echo: true
+my_limit <- 5
+seq(from = 1, to = my_limit)
+```
+
+## The Pipe Operator (|>)
+
+We chain steps from top to bottom with the **pipe** `|>` (read as **"and then"**):
+
+```{r}
+#| echo: true
+# Take organisation_beta, AND THEN show the first 3 rows
+organisation_beta |>
+  head(3)
+```
+
+::: {.callout-tip}
+## Keyboard shortcut
+Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> *(Windows)* or <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> *(Mac)* to insert the pipe.
+:::
+
+## Uploading & Importing Data {.smaller}
+
+Posit Cloud runs on a remote server, so opening your data takes **two steps**:
+
+:::: {style="display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 1.2rem; align-items: start;"}
+::: {}
+**1. Upload the file**
+
+In the **Files** pane, click **Upload** and choose your `.csv` or `.xlsx` file.
+
+```{r}
+#| out-width: "80%"
+include_graphics("https://community-cdn.rstudio.com/uploads/default/original/2X/9/91a128299a9d910f84279be9ecd89b60aa15f20b.png")
+```
+:::
+
+::: {}
+**2. Read it with code**
+
+Load it in your script so it runs every time:
+
+```{r}
+#| echo: true
+#| eval: false
+library(tidyverse)
+library(readxl)
+
+# Read a .csv file
+organisation_beta <- read_csv("organisation_beta.csv")
+
+# Read a specific sheet of an .xlsx file
+organisation_alpha <- read_excel(
+  "organisation_alpha.xlsx",
+  sheet = "list_employees_2020"
+)
+```
+:::
+::::
+
+::: {.callout-warning}
+## Always distinguish **values** from **object names**:
+
+```{r}
+tribble(
+  ~Syntax,              ~Meaning,          ~Example,
+  "Number",             "Numeric value",   "30000, 4.5",
+  "Text in quotes",     "Character value", '"Ireland", "female"',
+  "Word without quotes","Object / column", "organisation_beta, salary"
+) |>
+  kable(format = "html") |> 
+  kable_styling(font_size = 14)
+```
+::: 
+
+## Always Inspect Your Data First
+
+Right after reading a file, inspect its structure before doing anything else:
+
+```{r}
+#| echo: true
+glimpse(organisation_beta)
+```
+
+## Writing R Code with AI {.smaller}
+
+Recall our rule from Lecture 1:
+
+> **AI may propose. Only reproducible evidence decides.**
+
+- With Excel or Jamovi, AI can only tell you where to click, and manual clicks leave no record of what was done.
+- With **R**, AI drafts code that **you** run in Posit Cloud and check against the data.
+
+```{mermaid}
+flowchart LR
+  A["Describe schema<br>& goal"] --> B["AI drafts<br>R code"]
+  B --> C["Run in<br>Posit Cloud"]
+  C --> D["Inspect &<br>verify output"]
+  D -- "Error or wrong result" --> B
+```
+
+You do not need to memorise every R function. Know what transformation you want, read the code, and check the output.
+
+## How to Prompt AI for Clean R Code {.smaller}
+
+Include **four elements** in your prompt to ChatGPT, Claude, or Gemini:
+
+1. **Tool and style**: *"Write R code using `tidyverse` and the native pipe `|>`."*
+2. **Your data structure** *(not the raw file)*: paste the output of `glimpse(my_data)`
+3. **Your exact goal**: name the columns and the transformation you want
+4. **Comments**: *"Add a short comment above each step so I can check it."*
+
+::: {.callout-warning}
+## Protect participant privacy
+Simulated or public class datasets are safe to use here, but **never upload real participants' data** to an AI tool without checking your ethics approval and DCU's approved tools. Share only the **column names, variable types, and two or three synthetic rows**.
+:::
+
+## How to Solve Your pRoblems {.smaller}
+
+:::: {layout="[1,0.7]"}
+::: {#first-column}
+Read the red error message
+: Check for typos, missing quotes, missing commas, or a forgotten `library(tidyverse)`.
+
+Inspect your object
+: Run `glimpse(my_data)` or `names(my_data)` to verify the column names and types.
+
+Check the documentation
+: Type `?filter` or press <kbd>F1</kbd> on a function name.
+
+Debug with AI
+: Paste your **code**, your **`glimpse()` output**, and the **exact error message**, then run and check the suggested fix.
+:::
+
+::: {#second-column}
+```{r}
+#| out-width: "100%"
+include_img("meme_error.webp")
+```
+:::
+::::
+
+# Live Demo {background="#43464B"}
+
+## {{< fa screwdriver-wrench >}}️ Your Turn! Step 1: Set Up Posit Cloud {background="#43464B" .smaller}
+
+1. **Download the file**: On Loop, go to **Lecture Data** and download `organisation_beta.csv` to your computer.
+2. **Open Posit Cloud**: Go to <https://posit.cloud/>, log in, click **New Project** (top-right), and pick **New RStudio Project**.
+3. **Upload the file**: In the **bottom-right pane** (**Files** tab), click **Upload**, select `organisation_beta.csv`, and click **OK**.
+4. **Open a script**: Click **File > New File > R Script** (a blank page opens in the top-left pane).
+5. **Paste and run**: Hover over the code below to copy it, paste it into your script, highlight all lines, and press <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Enter</kbd>:
+
+```{r}
+#| echo: true
+#| eval: false
+install.packages(c("tidyverse", "janitor", "psych"))
+library(tidyverse)
+library(readxl)
+library(janitor)
+library(psych)
+organisation_beta <- read_csv("organisation_beta.csv")
+glimpse(organisation_beta)
+```
+
+::: {style="max-width: 72%; font-size: 88%;"}
+*Wait until the red stop sign disappears and `>` returns in the Console*
+:::
+
+```{r}
+countdown(minutes = 5, warn_when = 60, bottom = "0em", right = "0.5em")
+```
+
+## {{< fa robot >}} Your Turn with AI! Step 2 {background="#43464B" .smaller}
+
+1. **Copy the table summary**: In the **bottom-left Console**, highlight the output of `glimpse(organisation_beta)` (starting at `Rows: 20`) and press <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>C</kbd>.
+2. **Ask your AI assistant**: Open ChatGPT, Claude, or Gemini in a new tab and send this prompt (replace the bracketed line with what you copied):
+
+```text
+Write R code using tidyverse and the native pipe |> with a short comment above each line.
+Here is glimpse(organisation_beta):
+[paste your glimpse() output here]
+1. Check if any column has missing values (NA).
+2. Count how many employees work in each location.
+```
+
+3. **Paste and run the code**: Copy the AI's R code, paste it at the **bottom of your R script** (top-left pane), highlight it, and press <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Enter</kbd>.
+4. **Check if the AI was right**: Run `View(organisation_beta)` and count the locations yourself. Do your counts match the code output?
+
+```{r}
+countdown(minutes = 5, warn_when = 60, bottom = "0.5em", right = "0.5em")
+```
+
+# 5. Every Part 1 Concept in {{< fa brands r-project >}}
+
+## Concept to {{< fa brands r-project >}} Cheat Sheet {.smaller}
+
+::: {style="font-size: 76%;"}
+| Concept from Part 1 |{{< fa brands r-project >}} function | Package |
+|---|---|---|
+| **Check scale reliability** | `alpha(items, check.keys = TRUE)` | `psych` |
+| **Check validity** | `cor()`, `cor.test()`, `fa()`, `cfa()` | `stats`, `psych` |
+| **Clean column names** | `clean_names()` | `janitor` |
+| **1. Extension** (new column / score) | `mutate()` | `dplyr` (`tidyverse`) |
+| **2. Reduction** (rows / columns) | `filter()`, `select()` | `dplyr` (`tidyverse`) |
+| **3. Direction** (sort rows) | `arrange()` | `dplyr` (`tidyverse`) |
+| **4. Aggregation** (group summary) | `group_by()` + `summarise()` | `dplyr` (`tidyverse`) |
+| **5. Combination** (join tables) | `left_join()` | `dplyr` (`tidyverse`) |
+| **Reshape** (wide ↔ long) | `pivot_longer()`, `pivot_wider()` | `tidyr` (`tidyverse`) |
+| **Export clean data** | `write_csv()` | `readr` (`tidyverse`) |
+:::
+
+## Scales, Reliability, and Validity in {{< fa brands r-project >}} {.smaller}
+
+Remember the reverse-coding trap from Part 1 in `organisation_alpha.xlsx` (`q1` to `q9`, 1 to 5 scale). Here is the simplest way to check and score a scale in R:
+
+```{r}
+#| echo: true
+#| eval: false
+# 1. Select the scale items, then check reliability and validity
+items <- organisation_alpha |> select(q1:q9)
+
+alpha(items, check.keys = TRUE) # reliability (flags reversed items)
+fa(items, nfactors = 1)         # validity (factor analysis)
+cor(scale_a, scale_b)           # validity (convergent / discriminant)
+```
+
+```{r}
+#| echo: true
+# 2. Reverse q4, q5, q8, q9 (6 - item) and average all 9 items
+organisation_alpha |>
+  mutate(
+    q4 = 6 - q4, q5 = 6 - q5,
+    q8 = 6 - q8, q9 = 6 - q9,
+    survey_score = (q1 + q2 + q3 + q4 + q5 + q6 + q7 + q8 + q9) / 9
+  ) |>
+  select(employee_code, q1, q4, q9, survey_score) |>
+  head(3)
+```
+
+## Cleaning Data in {{< fa brands r-project >}} {.smaller}
+
+:::: {style="display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 1.2rem; align-items: center;"}
+::: {}
+`clean_names()` (from `janitor`) converts messy column headers into `snake_case`:
+
+```{r}
+#| echo: true
+messy_table <- tibble(
+  `First Name` = c("Sinead", "Patrick"),
+  `Salary (€) 2019` = c(32500, 41000),
+  `% Bonus` = c(5, 8)
+)
+
+messy_table |>
+  clean_names() |>
+  names()
+```
+
+:::
+
+::: {}
+```{r}
+#| out-width: "100%"
+include_graphics("https://raw.githubusercontent.com/allisonhorst/stats-illustrations/main/rstats-artwork/janitor_clean_names.png")
+```
+
+::: {style="font-size: 55%; text-align: center; color: #555;"}
+Artwork by @allison_horst
+:::
+:::
+::::
+
+## 1. Extension: mutate() {.smaller}
+
+**Extension = Create a new column** (replaces typing formulas and dragging down cells in Excel).
+
+:::: {style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 1.2rem; align-items: center;"}
+::: {}
+```{r}
+#| echo: true
+organisation_beta |>
+  mutate(
+    salary_k = salary / 1000,
+    pay_band = if_else(salary >= 30000, "high", "low")
+  ) |>
+  select(employee, salary, salary_k, pay_band) |>
+  head(4)
+```
+:::
+
+::: {}
+```{r}
+#| out-width: "100%"
+include_graphics("https://raw.githubusercontent.com/allisonhorst/stats-illustrations/main/rstats-artwork/dplyr_mutate.png")
+```
+
+::: {style="font-size: 55%; text-align: center; color: #555;"}
+Artwork by @allison_horst
+:::
+:::
+::::
+
+::: {.callout-tip}
+## Useful helpers inside `mutate()`
+Arithmetic (`+ - * /`), conditions (`if_else()`, `case_when()`), reverse-coding (`6 - q4` or `8 - q5`), and text tools (`str_c()`, `str_sub()`).
+:::
+
+## 2. Reduction: filter() & select() {.smaller}
+
+**Reduction = Keep only certain rows (`filter`) or columns (`select`).**
+
+:::: {style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 1.2rem; align-items: center;"}
+::: {}
+```{r}
+#| echo: true
+organisation_beta |>
+  filter(location == "Ireland", salary > 30000) |>
+  select(employee, gender, location, salary, js_score)
+```
+:::
+
+::: {}
+```{r}
+#| out-width: "100%"
+include_graphics("https://raw.githubusercontent.com/allisonhorst/stats-illustrations/main/rstats-artwork/dplyr_filter.jpg")
+```
+
+::: {style="font-size: 55%; text-align: center; color: #555;"}
+Artwork by @allison_horst
+:::
+:::
+::::
+
+::: {.callout-important}
+## Watch out for `==` and quotes
+Use `==` (double equals) to test equality, and quotes around text values (`location == "Ireland"`). Common operators: `!=`, `>`, `>=`, `<`, `<=`, `&` (and), `|` (or), `%in%`.
+:::
+
+## 3. Direction: arrange() {.smaller}
+
+**Direction = Arrange row order.** Use `arrange(salary)` for ascending order and `arrange(desc(salary))` for descending order.
+
+:::: {style="display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 1.2rem; align-items: center;"}
+::: {}
+```{r}
+#| echo: true
+organisation_beta |>
+  arrange(desc(js_score)) |>
+  select(employee, location, salary, js_score) |>
+  head(4)
+```
+:::
+
+::: {}
+```{r}
+#| out-width: "95%"
+include_img("direction_img.png")
+```
+:::
+::::
+
+::: {.callout-tip}
+## Rows stay aligned
+In Excel, sorting one column by mistake breaks the alignment across rows. In R, `arrange()` always moves complete rows together.
+:::
+
+## 4. Aggregation: group_by & summarise {.smaller}
+
+**Aggregation = Summary of columns by group** (replaces Excel Pivot Tables, with no need to copy and paste as values).
+
+:::: {style="display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 1.2rem; align-items: center;"}
+::: {}
+```{r}
+#| echo: true
+organisation_beta |>
+  group_by(location) |>
+  summarise(
+    n = n(),
+    mean_salary = mean(salary, na.rm = TRUE),
+    mean_js = mean(js_score, na.rm = TRUE)
+  )
+```
+:::
+
+::: {}
+```{r}
+#| out-width: "100%"
+include_img("aggregation_img.png")
+```
+:::
+::::
+
+::: {.callout-note}
+## Multiple groups & missing values
+Pass several variables to `group_by(gender, location)` for cross-tab summaries. Include `na.rm = TRUE` when a column may contain `NA`.
+:::
+
+## From Aggregation to Visualisation in {{< fa brands r-project >}} {.smaller}
+
+Because your summary is an {{< fa brands r-project >}} data frame, plotting group averages with `ggplot2` takes a few lines of code:
+
+:::: {style="display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 1.2rem; align-items: center;"}
+::: {}
+```{r}
+#| echo: true
+#| eval: false
+organisation_beta |>
+  group_by(location) |>
+  summarise(
+    mean_js = mean(js_score),
+    sd_js = sd(js_score)
+  ) |>
+  ggplot(aes(x = location, y = mean_js)) +
+  geom_col(fill = "#23373b", width = 0.55) +
+  geom_errorbar(
+    aes(ymin = mean_js - sd_js, ymax = mean_js + sd_js),
+    width = 0.15
+  ) +
+  labs(x = NULL, y = "Mean Job Satisfaction (± 1 SD)") +
+  theme_minimal()
+```
+:::
+
+::: {}
+```{r}
+#| fig-width: 5
+#| fig-height: 4.2
+organisation_beta |>
+  group_by(location) |>
+  summarise(mean_js = mean(js_score), sd_js = sd(js_score)) |>
+  ggplot(aes(x = location, y = mean_js)) +
+  geom_col(fill = "#23373b", width = 0.55) +
+  geom_errorbar(aes(ymin = mean_js - sd_js, ymax = mean_js + sd_js), width = 0.15, linewidth = 0.8, colour = "#eb811b") +
+  scale_y_continuous(limits = c(0, 10.5)) +
+  labs(x = NULL, y = "Mean Job Satisfaction (± 1 SD)") +
+  theme_minimal(base_size = 14)
+```
+:::
+::::
+
+## 5. Combination: left_join() {.smaller}
+
+**Combination = Join two tables using a shared key column** (replaces `VLOOKUP(..., FALSE)`, works with any column order, and brings all matching columns at once).
+
+:::: {style="display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 1.2rem; align-items: center;"}
+::: {}
+```{r}
+#| echo: true
+organisation_alpha |>
+  select(employee_code, gender, location, salary_2019) |>
+  left_join(salary_2017, by = "employee_code") |>
+  head(4)
+```
+:::
+
+::: {}
+```{r}
+#| out-width: "92%"
+include_graphics("https://raw.githubusercontent.com/gadenbuie/tidyexplain/main/images/left-join.gif")
+```
+
+::: {style="font-size: 55%; text-align: center; color: #555;"}
+Animation by Garrick Aden-Buie (tidyexplain)
+:::
+:::
+::::
+
+::: {.callout-note}
+## Missing matches become `NA`
+Just like `#N/A` in exact-match `VLOOKUP`, unmatched IDs receive `NA`. Check how many did not match with `sum(is.na(joined_data$salary_2017))`.
+:::
 
 # Demonstration {background="#43464B"}
 
-## {{< fa screwdriver-wrench >}}️ Your Turn! {background="#43464B"}
+## {{< fa screwdriver-wrench >}}️ Your Turn! Step 1: Load the Excel File {background="#43464B" .smaller}
 
-On the module Loop page, go to "Lecture Data" and download the document called "organisation_alpha.xls"
-
-1. **Extension**: Create a new variable/column which is the average response to all the questions from the survey for each employee (q1 to q9)
-2. **Reduction**: Filter employee’s 2019 salary to keep only employees with a salary higher than 30k
-3. **Aggregation**: Calculate the average salary by gender and by location
-4. **Combination**: Using the VLOOKUP function, add to the table a column corresponding to the  2017 salary located in the 2nd sheet
+1. **Download the file**: On Loop, go to **Lecture Data** and download `organisation_alpha.xlsx` to your computer.
+2. **Upload it to Posit Cloud**: In the **bottom-right pane** (**Files** tab), click **Upload**, pick `organisation_alpha.xlsx`, and click **OK**.
+3. **Copy and run**: Hover over the code below to copy it, paste it at the **bottom of your R script**, highlight all lines, and press <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Enter</kbd>:
 
 ```{r}
-countdown(minutes = 15, warn_when = 60, top = 0)
+#| echo: true
+#| eval: false
+employees <- read_excel("organisation_alpha.xlsx", sheet = "list_employees_2020") |>
+  select(-js_score, -salary_2017)
+
+salary_2017 <- read_excel("organisation_alpha.xlsx", sheet = "salary_2017")
+
+glimpse(employees)
+glimpse(salary_2017)
 ```
 
-# Extra Analytic Tips
-
-## Tidy Data
-
-- Each variable has its own column 
-- Each observation is placed in its own row 
-- Each value is placed in its own cell
+::: {style="max-width: 72%; font-size: 88%;"}
+4. **Check the top-right Environment pane**: you should see `employees` (18 rows, 20 columns) and `salary_2017` (700 rows, 2 columns).
+:::
 
 ```{r}
-include_img("tidy_full.png")
+countdown(minutes = 5, warn_when = 60, bottom = "0em", right = "0.5em")
 ```
 
-## Long or Wide?
+## {{< fa robot >}} Your Turn with AI! Step 2: Transform {background="#43464B" .smaller}
 
-### Long Format
+1. **Copy both summaries**: In the **bottom-left Console**, highlight both `glimpse()` outputs (`employees` and `salary_2017`) and press <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>C</kbd>.
+2. **Ask your AI assistant**: Open ChatGPT, Claude, or Gemini and send this prompt (replace the bracketed line with what you copied):
+
+```text
+Write simple R code using tidyverse and psych (already loaded) with |> and short comments.
+Here are glimpse(employees) and glimpse(salary_2017):
+[paste both glimpse() outputs here]
+1. Check reliability of q1 to q9 with alpha(..., check.keys = TRUE), reverse the
+   negatively coded items (6 - item), and create survey_score as their average.
+2. Filter employees with salary_2019 > 30000 and count how many remain.
+3. Calculate the average salary_2019 by gender and location.
+4. Join salary_2017 onto employees by employee_code and count NA values in salary_2017.
+```
+
+3. **Paste and run**: Paste the AI's code at the **bottom of your R script**, highlight it, and press <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Enter</kbd>.
+
+::: {style="max-width: 72%; font-size: 88%;"}
+4. **Self-check**: Did you get **alpha = 0.85**, **11** employees above 30,000, and **4** `NA` values?
+:::
 
 ```{r}
-include_img("long_table.png")
+countdown(minutes = 10, warn_when = 60, bottom = "0em", right = "0.5em")
 ```
 
-## Long or Wide?
+## Reshape Tables in R {.smaller}
 
-### Wide Format
+`pivot_longer()` and `pivot_wider()` replace Excel's Power Query and work the same way on Windows, macOS, and Posit Cloud.
+
+:::: {style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.2rem; align-items: center;"}
+::: {}
+**Wide {{< fa arrow-right >}} Long (`pivot_longer()`)**
 
 ```{r}
-include_img("wide_table.png")
+#| echo: true
+#| eval: false
+salaries_long <- organisation_alpha |>
+  select(employee_code, gender, salary_2018, salary_2019) |>
+  pivot_longer(
+    cols = c(salary_2018, salary_2019),
+    names_to = "year",
+    values_to = "salary"
+  )
 ```
 
-## Long or Wide?
+**Long {{< fa arrow-right >}} Wide (`pivot_wider()`)**
 
 ```{r}
-include_img("long_or_wide.png")
+#| echo: true
+#| eval: false
+salaries_wide <- salaries_long |>
+  pivot_wider(
+    names_from = year,
+    values_from = salary
+  )
 ```
+:::
+
+::: {}
+```{r}
+#| out-width: "65%"
+include_graphics("https://raw.githubusercontent.com/gadenbuie/tidyexplain/main/images/tidyr-pivoting.gif")
+```
+
+::: {style="font-size: 55%; text-align: center; color: #555;"}
+Animation by Garrick Aden-Buie (tidyexplain)
+:::
+:::
+::::
+
+::: {.callout-note}
+## Column names with spaces or hyphens
+If a column name contains `-` or spaces (such as `GPT-3`), wrap it in backticks (`` `GPT-3` ``). Using **`snake_case`** avoids this.
+:::
+
+## Why Tidy Data Pay Off in Lecture 4 {.smaller}
+
+Once `chess_llm.csv` is cleaned and pivoted to long format, plotting all 6 LLM algorithms and fitting a linear model (`lm(n_moves_to_win ~ llm_algorithm)`) both work directly:
 
 ```{r}
-include_img("long_and_wide.png")
+#| fig-width: 9.5
+#| fig-height: 4.3
+chess_long <- chess_llm |>
+  select(-`...9`) |>
+  rename(attempt = attemps) |>
+  pivot_longer(`GPT-3`:Claude, names_to = "llm_algorithm", values_to = "n_moves_to_win")
+
+chess_means <- chess_long |>
+  group_by(llm_algorithm) |>
+  summarise(mean_moves = mean(n_moves_to_win), se_moves = sd(n_moves_to_win) / sqrt(n())) |>
+  arrange(mean_moves)
+
+chess_long |>
+  mutate(llm_algorithm = factor(llm_algorithm, levels = chess_means$llm_algorithm)) |>
+  ggplot(aes(x = llm_algorithm, y = n_moves_to_win)) +
+  geom_jitter(width = 0.18, alpha = 0.35, size = 2, colour = "#23373b") +
+  geom_pointrange(
+    data = chess_means |> mutate(llm_algorithm = factor(llm_algorithm, levels = chess_means$llm_algorithm)),
+    aes(y = mean_moves, ymin = mean_moves - se_moves, ymax = mean_moves + se_moves),
+    colour = "#eb811b", size = 0.9, linewidth = 1
+  ) +
+  labs(x = "LLM Algorithm (sorted by mean)", y = "Moves to Win (mean ± 1 SE)") +
+  theme_minimal(base_size = 15)
 ```
 
-## Reshape Table in Excel
+## Save and Repeat with an R Script
 
-In Data tab:
+Usually, **only your `.R` script needs to be saved**, because running it reproduces every cleaned table and result (replacing Excel VBA Macros):
 
-1. Get Data/New Query> From File > From [Workbook/CSV]
-2. Select your file > Edit
-3. Select columns to be reshaped
-4. Transform
-  - Pivot Columns: from long table to wide table
-  - Unpivot Columns: from wide to long table
-  
-# Demonstration {background="#43464B"}
-  
-## Repeat Action Automatically
+- **Repeatable**: run the same script whenever new data arrive
+- **Readable**: you and peer reviewers can inspect every step
+- **Shareable**: include the script with your paper
 
-In Excel, the Macro button allows to record a sequence of actions and to reproduce these actions:
-
-- VBA Code automatically recorded
-- Useful to process similar data files
-
-Recording a Macro:
-
-1. View Tab
-2. Use Macros > Record Macro
-3. Do your actions
-4. Save the macro with a keyboard shortcut
-5. Use the macro again to reproduce your actions
-
-## {{< fa screwdriver-wrench >}}️ Your Turn! {background="#43464B"}
-
-Researchers are measuring how good at chess are LLM Algorithms (ChatGPT, Gemini, ...), they want to test the following hypotheses:
-
-`H1: The average number of moves to win at a chess game is different for at least 1 of the LLM Algorithms`
-
-**Reshape the datafile "chess_llm.csv" to have 1 predictor variable called "llm_algorithm" and 1 outcome variable called "n_moves_to_win"**
+To export a cleaned dataset to a new file (never overwrite the raw file):
 
 ```{r}
-countdown(minutes = 10, warn_when = 60)
+#| echo: true
+#| eval: false
+write_csv(employees_clean, "employees_clean.csv")
 ```
+
+## Learning Resources for {{< fa brands r-project >}}
+
+Free learning resources to bookmark:
+
+- [**R Primers**](https://r-primers.andrewheiss.com/) by Andrew Heiss: interactive in-browser R exercises
+- [**R for Data Science (2nd ed.)**](https://r4ds.hadley.nz/) by Wickham, Çetinkaya-Rundel & Grolemund
+- [**A ModernDive into R and the tidyverse**](https://moderndive.com/v2/) by Ismay & Kim
+- [**Posit Cheatsheets**](https://posit.co/resources/cheatsheets/) (`dplyr`, `tidyr`, `readr`)
+- [**Big Book of R**](https://www.bigbookofr.com/): directory of free R books
+
+::: {.callout-tip}
+## What comes next (Lecture 4)
+In Lecture 4, we will use Posit Cloud and R to fit our first **General Linear Model** (`lm()`) and test hypotheses.
+:::
+
+## {{< fa house >}} Homework Exercise {background="#43464B" .smaller}
+
+Researchers are testing how good LLM algorithms (`GPT-3`, `GPT-3.5`, `GPT-4`, `Gemini`, `LLaMA`, `Claude`) are at chess:
+
+> `H1: The average number of moves to win at a chess game is different for at least 1 of the LLM algorithms`
+
+Download `chess_llm.csv` from Loop (**Lecture Data**), upload it to Posit Cloud, and run `glimpse(chess_llm)`. *(Look closely at the column names: there are two data quality issues.)*
+
+With AI's support, write a reproducible R script (`chess_homework.R`) to:
+
+1. **Clean** the table (drop the unnamed 9th column and fix the `attemps` column name)
+2. **Reshape** it into long format with 1 predictor column `llm_algorithm` and 1 outcome column `n_moves_to_win`
+3. **Summarise** the average `n_moves_to_win` per `llm_algorithm`, sorted from lowest to highest
+4. **Export** the reshaped table as `chess_llm_long.csv`
+
+Send me your `.R` script and your summary table by email at [damien.dupre@dcu.ie](mailto:damien.dupre@dcu.ie) **before the next lecture**.
 
 ## {background="#43464B"}
 

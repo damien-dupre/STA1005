@@ -30,11 +30,76 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+      }
+    pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+    div.sourceCode
+      { color: #cccccc; background-color: #303030; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ffcfaf; } /* Alert */
+    code span.an { color: #7f9f7f; font-weight: bold; } /* Annotation */
+    code span.at { } /* Attribute */
+    code span.bn { color: #dca3a3; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #f0dfaf; } /* ControlFlow */
+    code span.ch { color: #dca3a3; } /* Char */
+    code span.cn { color: #dca3a3; font-weight: bold; } /* Constant */
+    code span.co { color: #7f9f7f; } /* Comment */
+    code span.cv { color: #7f9f7f; font-weight: bold; } /* CommentVar */
+    code span.do { color: #7f9f7f; } /* Documentation */
+    code span.dt { color: #dfdfbf; } /* DataType */
+    code span.dv { color: #dcdccc; } /* DecVal */
+    code span.er { color: #c3bf9f; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #c0bed1; } /* Float */
+    code span.fu { color: #efef8f; } /* Function */
+    code span.im { } /* Import */
+    code span.in { color: #7f9f7f; font-weight: bold; } /* Information */
+    code span.kw { color: #f0dfaf; } /* Keyword */
+    code span.op { color: #f0efd0; } /* Operator */
+    code span.ot { color: #efef8f; } /* Other */
+    code span.pp { color: #ffcfaf; font-weight: bold; } /* Preprocessor */
+    code span.sc { color: #dca3a3; } /* SpecialChar */
+    code span.ss { color: #cc9393; } /* SpecialString */
+    code span.st { color: #cc9393; } /* String */
+    code span.va { } /* Variable */
+    code span.vs { color: #cc9393; } /* VerbatimString */
+    code span.wa { color: #7f9f7f; font-weight: bold; } /* Warning */
   </style>
-  <link rel="stylesheet" href="lecture_3_files/libs/revealjs/dist/theme/quarto-a422b0ec4d33f76272dd6bd1314f9877.css">
+  <link rel="stylesheet" href="lecture_3_files/libs/revealjs/dist/theme/quarto-18f0c6ed0e11f0c3835f2dac24bcb4fd.css">
   <link href="lecture_3_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="lecture_3_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="lecture_3_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="lecture_3_files/libs/revealjs/plugin/copy-code/copycode.css" rel="stylesheet">
   <link href="lecture_3_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
   <style type="text/css">
     .reveal div.sourceCode {
@@ -123,6 +188,11 @@
       margin-right: 0; 
     }
   </style>
+  <script src="lecture_3_files/libs/quarto-diagram/mermaid.min.js"></script>
+  <script src="lecture_3_files/libs/quarto-diagram/mermaid-init.js"></script>
+  <link href="lecture_3_files/libs/quarto-diagram/mermaid.css" rel="stylesheet">
+  <script src="lecture_3_files/libs/kePrint-0.0.1/kePrint.js"></script>
+  <link href="lecture_3_files/libs/lightable-0.0.1/lightable.css" rel="stylesheet">
   <link href="lecture_3_files/libs/countdown-0.4.0/countdown.css" rel="stylesheet">
   <script src="lecture_3_files/libs/countdown-0.4.0/countdown.js"></script>
 </head>
@@ -132,7 +202,7 @@
 
 <section id="title-slide" data-background-iframe="theme/flow-field/index.html" class="quarto-title-block center">
   <h1 class="title">STA1005 - Quantitative Research Methods</h1>
-  <p class="subtitle">Lecture 3: Collect, Clean, and Transform Data</p>
+  <p class="subtitle">Lecture 3: Collect, Clean, and Transform Data<br>with <i class="fa-brands fa-r-project" aria-label="r-project"></i> &amp; <i class="fa-solid fa-robot" aria-label="robot"></i></p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -143,54 +213,94 @@ Damien Dupré | DCU Business School
 </div>
 
 </section>
-<section id="always-prepare-the-data" class="slide level2">
+<section id="always-prepare-the-data" class="slide level2 smaller">
 <h2>Always Prepare the Data</h2>
-<p><strong>To efficiently perform any kind of analysis on data, it is essential to format the data file in the most suitable way.</strong></p>
+<p><strong>To perform any statistical analysis efficiently, the data file must be formatted properly and reproducibly.</strong></p>
 <p>To do so, 3 steps are required:</p>
 <ol type="1">
 <li>Understanding how data have been collected</li>
 <li>Cleaning the data from any noise</li>
-<li>Transforming the data in order to obtain the relevant variables</li>
+<li>Transforming the data to obtain the relevant variables</li>
 </ol>
+<div class="cell" data-reveal="true" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class=""><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart LR
+  A[Collect] --&gt; B[Clean]
+  B --&gt; C[Transform]
+  C --&gt; D[Analyse&lt;br&gt;Lectures 4 to 6]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Plan for this session: Concept first, code second</strong></p>
+</div>
+<div class="callout-content">
+<ul>
+<li><strong>Part 1 (Concepts):</strong> Data collection, scales, validity and reliability, cleaning, tidy data, and the 5 key transformations.</li>
+<li><strong>Part 2 (Code in R &amp; AI):</strong> Doing every step reproducibly in Posit Cloud, supported by AI, instead of Excel or Jamovi.</li>
+</ul>
+</div>
+</div>
+</div>
 </section>
+<section id="part-1-data-preparation-concepts" class="title-slide slide level1 center" data-background="#43464B">
+<h1>Part 1: Data Preparation Concepts</h1>
+
+</section>
+
 <section>
 <section id="collecting-data" class="title-slide slide level1 center">
 <h1>1. Collecting Data</h1>
 
 </section>
-<section id="data-everywhere" class="slide level2">
+<section id="data-everywhere" class="slide level2 smaller">
 <h2>Data Everywhere</h2>
-
-<img data-src="https://www.memesmonkey.com/images/memesmonkey/f1/f1a0708d5337e2afa78b515520c6c5fd.jpeg" class="quarto-figure quarto-figure-center r-stretch"><p>What are Big Data?</p>
+<p>What are Big Data?</p>
 <ul>
-<li>In general <i class="fa-solid fa-circle-right" aria-label="circle-right"></i> Spreadsheet that are too large or too complex to be handled by conventional tools</li>
-<li>For me <i class="fa-solid fa-circle-right" aria-label="circle-right"></i> Spreadsheet that are larger then Microsoft Excel’s Limits (2016)
-<ul>
-<li>Total number of rows: 1,048,576 rows</li>
-<li>Total number columns: 16,384 columns</li>
-</ul></li>
+<li>In general <i class="fa-solid fa-circle-right" aria-label="circle-right"></i> Datasets too large or complex to be handled by conventional tools</li>
+<li>In practice <i class="fa-solid fa-circle-right" aria-label="circle-right"></i> Spreadsheets larger than Microsoft Excel’s limits (1,048,576 rows × 16,384 columns)</li>
 </ul>
-</section>
-<section id="collecting-data-1" class="slide level2">
-<h2>Collecting Data</h2>
-<p>A tool is required to collect data, but there are tools to measure anything:</p>
-<div class="quarto-layout-panel" data-layout="[1,1]">
+<div class="quarto-layout-panel" data-layout="[1.05,0.95]">
 <div class="quarto-layout-row">
-<div id="first-column" class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="first-column" class="quarto-layout-cell" style="flex-basis: 52.5%;justify-content: flex-start;">
+<p>There are tools to measure anything:</p>
 <ul>
 <li>Naturalistic Objects</li>
 <li>Economic Status</li>
 <li>Social Events</li>
 <li>Psychological States</li>
-<li>…</li>
 </ul>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
-<div id="second-column" class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<p><strong>Even on small data</strong></p>
+</div>
+<div class="callout-content">
+<p>Point-and-click edits in spreadsheets leave no record of what was changed. Code keeps every step <strong>explicit and reproducible</strong>.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="second-column" class="quarto-layout-cell" style="flex-basis: 47.5%;justify-content: flex-start;">
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="https://i.imgflip.com/3jtxnx.jpg" class="quarto-figure quarto-figure-center"></p>
+<p><img data-src="https://i.imgflip.com/3jtxnx.jpg" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
 </figure>
 </div>
 </div>
@@ -199,82 +309,36 @@ Damien Dupré | DCU Business School
 </div>
 </div>
 </section>
-<section id="focus-on-psychometric-scales" class="slide level2">
+<section id="focus-on-psychometric-scales" class="slide level2 smaller">
 <h2>Focus on Psychometric Scales</h2>
-<p><strong>A psychometric scale is a series of questions (items) used to measure a latent variable</strong></p>
+<p><strong>A psychometric scale is a series of questions (items) used to measure a latent variable.</strong></p>
 <p><strong>A score has to be calculated</strong> from all the items to produce the variable to analyse:</p>
 <ul>
-<li>Average of all items (equal contribution to the latent variable score)</li>
-<li>Factor analysis (unequal contribution to the latent variable score)</li>
+<li><strong>Average of all items</strong> (equal contribution to the latent variable score)</li>
+<li><strong>Factor analysis</strong> (unequal contribution to the latent variable score)</li>
 </ul>
-</section>
-<section id="focus-on-psychometric-scales-1" class="slide level2">
-<h2>Focus on Psychometric Scales</h2>
-<p><strong>A scale should have been validated</strong> by its authors:</p>
+<p>A scale should have been <strong>validated by its authors</strong> (do not change its items or response range). To be analysed, a scale requires that:</p>
 <ul>
-<li>Don’t change the items except when possible</li>
-<li>Don’t change items’ range of possibilities</li>
-</ul>
-<p>To be analysed, <strong>a scale has some requirements</strong>:</p>
-<ul>
-<li>All the items must have the same range of possibilities/modalities</li>
-<li>All the items must be analysed in the same direction</li>
-<li>All the items must correlate together (scale reliability)</li>
-<li>A unique theoretical construct score has to be calculated from all the items</li>
-</ul>
-</section>
-<section id="focus-on-psychometric-scales-2" class="slide level2">
-<h2>Focus on Psychometric Scales</h2>
-<p>Online Survey Software are replacing the paper-pencil method. Here is a list of some:</p>
-<ul>
-<li>Google Form (from your google drive, DCU hosted)</li>
-<li>Qualtrics (<a href="https://dcusurveys.qualtrics.com/" class="uri">https://dcusurveys.qualtrics.com/</a> DCU account)</li>
-<li>Survey Monkey (<a href="https://www.surveymonkey.com/" class="uri">https://www.surveymonkey.com/</a>, NOT FREE)</li>
-<li>LimeSurvey (<a href="https://www.limesurvey.org/" class="uri">https://www.limesurvey.org/</a>, NOT FREE)</li>
-<li>Zoho (<a href="https://www.zoho.com" class="uri">https://www.zoho.com</a>, NOT FREE)</li>
-<li>Gorilla Experiment (<a href="https://gorilla.sc" class="uri">https://gorilla.sc</a>, NOT FREE)</li>
-</ul>
-</section>
-<section id="focus-on-psychometric-scales-3" class="slide level2">
-<h2>Focus on Psychometric Scales</h2>
-<div class="callout callout-important callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Warning</strong></p>
-</div>
-<div class="callout-content">
-<ul>
-<li>Always ask for age and gender in a survey</li>
-<li>Participant recruitment by list of contact/email has between 15% and 10% of answer rate</li>
-</ul>
-</div>
-</div>
-</div>
-<p>Platforms to find and reward participants:</p>
-<ul>
-<li>Amazon MTurk (<a href="https://www.mturk.com/" class="uri">https://www.mturk.com/</a> mainly US and India)</li>
-<li>Prolific Academic (<a href="https://www.prolific.co/" class="uri">https://www.prolific.co/</a> world wide)</li>
-<li>Qualtrics (<a href="https://www.qualtrics.com/uk/research-services/online-sample/" class="uri">https://www.qualtrics.com/uk/research-services/online-sample/</a>)</li>
-<li>Survey Monkey (<a href="https://www.surveymonkey.com/mp/find-survey-participants/" class="uri">https://www.surveymonkey.com/mp/find-survey-participants/</a>)</li>
+<li>All items share the <strong>same range of possibilities/modalities</strong></li>
+<li>All items are coded in the <strong>same direction</strong> (reverse-code negatively worded items first)</li>
+<li>All items <strong>correlate together</strong> (scale reliability)</li>
+<li>A <strong>unique construct score</strong> is computed from all items</li>
 </ul>
 </section>
 <section id="latent-variables" class="slide level2">
 <h2>Latent Variables</h2>
-<p>Scale to measure the <strong>“Perceived Ease-of-use” of MS EXCEL</strong> in 4 items were measured from 1 “totally disagree” to 7 “totally agree”:</p>
-<div class="quarto-layout-panel" data-layout="[0.7,0.3]">
+<p>Example: measuring <strong>“Perceived Ease-of-use” of R</strong> with 4 items from 1 <em>“totally disagree”</em> to 7 <em>“totally agree”</em>:</p>
+<div class="quarto-layout-panel" data-layout="[0.65,0.35]">
 <div class="quarto-layout-row">
-<div id="first-column" class="quarto-layout-cell" style="flex-basis: 70.0%;justify-content: flex-start;">
+<div id="first-column" class="quarto-layout-cell" style="flex-basis: 65.0%;justify-content: flex-start;">
 <ul>
-<li><strong>q1.</strong> I think learning MS EXCEL is easy</li>
-<li><strong>q2.</strong> Understanding MS EXCEL is easy</li>
-<li><strong>q3.</strong> I am good at using MS EXCEL</li>
-<li><strong>q4.</strong> I think using MS EXCEL is easy</li>
+<li><strong>q1.</strong> I think learning R is easy</li>
+<li><strong>q2.</strong> Understanding R is easy</li>
+<li><strong>q3.</strong> I am good at using R</li>
+<li><strong>q4.</strong> I think using R is easy</li>
 </ul>
 </div>
-<div id="second-column" class="quarto-layout-cell" style="flex-basis: 30.0%;justify-content: flex-start;">
+<div id="second-column" class="quarto-layout-cell" style="flex-basis: 35.0%;justify-content: flex-start;">
 <div class="cell" data-fig-height="3" data-fig-width="4" data-layout-align="default">
 <div class="cell-output-display">
 <div>
@@ -284,12 +348,12 @@ Damien Dupré | DCU Business School
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 202)">
 <title>rmarkdown</title>
 <polygon fill="white" stroke="transparent" points="-4,4 -4,-202 293.08,-202 293.08,4 -4,4"></polygon>
-<!-- Perceived Ease&#45;of&#45;use\nof MS EXCEL -->
+<!-- Perceived Ease&#45;of&#45;use\nof R -->
 <g id="node1" class="node">
-<title>Perceived Ease-of-use\nof MS EXCEL</title>
+<title>Perceived Ease-of-use\nof R</title>
 <ellipse fill="none" stroke="black" cx="189.54" cy="-99" rx="99.58" ry="29.33"></ellipse>
 <text text-anchor="middle" x="189.54" y="-103.2" font-family="Times,serif" font-size="14.00">Perceived Ease-of-use</text>
-<text text-anchor="middle" x="189.54" y="-86.4" font-family="Times,serif" font-size="14.00">of MS EXCEL</text>
+<text text-anchor="middle" x="189.54" y="-86.4" font-family="Times,serif" font-size="14.00">of R</text>
 </g>
 <!-- q1 -->
 <g id="node2" class="node">
@@ -297,9 +361,9 @@ Damien Dupré | DCU Business School
 <polygon fill="none" stroke="black" points="54,-198 0,-198 0,-162 54,-162 54,-198"></polygon>
 <text text-anchor="middle" x="27" y="-175.8" font-family="Times,serif" font-size="14.00">q1</text>
 </g>
-<!-- Perceived Ease&#45;of&#45;use\nof MS EXCEL&#45;&gt;q1 -->
+<!-- Perceived Ease&#45;of&#45;use\nof R&#45;&gt;q1 -->
 <g id="edge1" class="edge">
-<title>Perceived Ease-of-use\nof MS EXCEL-&gt;q1</title>
+<title>Perceived Ease-of-use\nof R-&gt;q1</title>
 <path fill="none" stroke="black" d="M138.18,-124.41C113.88,-136.67 85.32,-151.08 63.36,-162.16"></path>
 <polygon fill="black" stroke="black" points="61.74,-159.06 54.39,-166.69 64.89,-165.31 61.74,-159.06"></polygon>
 </g>
@@ -309,9 +373,9 @@ Damien Dupré | DCU Business School
 <polygon fill="none" stroke="black" points="54,-144 0,-144 0,-108 54,-108 54,-144"></polygon>
 <text text-anchor="middle" x="27" y="-121.8" font-family="Times,serif" font-size="14.00">q2</text>
 </g>
-<!-- Perceived Ease&#45;of&#45;use\nof MS EXCEL&#45;&gt;q2 -->
+<!-- Perceived Ease&#45;of&#45;use\nof R&#45;&gt;q2 -->
 <g id="edge2" class="edge">
-<title>Perceived Ease-of-use\nof MS EXCEL-&gt;q2</title>
+<title>Perceived Ease-of-use\nof R-&gt;q2</title>
 <path fill="none" stroke="black" d="M102.63,-113.45C89.16,-115.71 75.9,-117.94 64.39,-119.88"></path>
 <polygon fill="black" stroke="black" points="63.62,-116.46 54.34,-121.57 64.78,-123.36 63.62,-116.46"></polygon>
 </g>
@@ -321,9 +385,9 @@ Damien Dupré | DCU Business School
 <polygon fill="none" stroke="black" points="54,-90 0,-90 0,-54 54,-54 54,-90"></polygon>
 <text text-anchor="middle" x="27" y="-67.8" font-family="Times,serif" font-size="14.00">q3</text>
 </g>
-<!-- Perceived Ease&#45;of&#45;use\nof MS EXCEL&#45;&gt;q3 -->
+<!-- Perceived Ease&#45;of&#45;use\nof R&#45;&gt;q3 -->
 <g id="edge3" class="edge">
-<title>Perceived Ease-of-use\nof MS EXCEL-&gt;q3</title>
+<title>Perceived Ease-of-use\nof R-&gt;q3</title>
 <path fill="none" stroke="black" d="M102.63,-84.55C89.16,-82.29 75.9,-80.06 64.39,-78.12"></path>
 <polygon fill="black" stroke="black" points="64.78,-74.64 54.34,-76.43 63.62,-81.54 64.78,-74.64"></polygon>
 </g>
@@ -333,9 +397,9 @@ Damien Dupré | DCU Business School
 <polygon fill="none" stroke="black" points="54,-36 0,-36 0,0 54,0 54,-36"></polygon>
 <text text-anchor="middle" x="27" y="-13.8" font-family="Times,serif" font-size="14.00">q4</text>
 </g>
-<!-- Perceived Ease&#45;of&#45;use\nof MS EXCEL&#45;&gt;q4 -->
+<!-- Perceived Ease&#45;of&#45;use\nof R&#45;&gt;q4 -->
 <g id="edge4" class="edge">
-<title>Perceived Ease-of-use\nof MS EXCEL-&gt;q4</title>
+<title>Perceived Ease-of-use\nof R-&gt;q4</title>
 <path fill="none" stroke="black" d="M138.18,-73.59C113.88,-61.33 85.32,-46.92 63.36,-35.84"></path>
 <polygon fill="black" stroke="black" points="64.89,-32.69 54.39,-31.31 61.74,-38.94 64.89,-32.69"></polygon>
 </g>
@@ -350,15 +414,17 @@ Damien Dupré | DCU Business School
 </div>
 </div>
 </section>
-<section id="latent-variables-1" class="slide level2">
-<h2>Latent Variables</h2>
-<p>Here are the results with 3 students. The score of the “Perceived Ease-of-use of MS EXCEL” latent variable is calculated using the average of all items.</p>
+<section id="from-items-to-a-construct-score" class="slide level2">
+<h2>From Items to a Construct Score</h2>
+<p>Each respondent answers all items, and the latent variable score (<code>peo_score</code>) is calculated as their average:</p>
+<div style="display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 1.2rem; align-items: center;">
+<div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th style="text-align: left;">employee</th>
+<th style="text-align: left;">student</th>
 <th style="text-align: right;">q1</th>
 <th style="text-align: right;">q2</th>
 <th style="text-align: right;">q3</th>
@@ -395,269 +461,145 @@ Damien Dupré | DCU Business School
 </table>
 </div>
 </div>
+</div>
+<div>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="lecture_3_files/figure-revealjs/unnamed-chunk-5-1.png" class="quarto-figure quarto-figure-center" width="556"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
 </section>
-<section id="validity-and-reliability" class="slide level2">
+<section id="reverse-coding-negative-items" class="slide level2">
+<h2>Reverse Coding Negative Items</h2>
+<p>Suppose the scale also includes <strong>“q5. I find R confusing”</strong> (1 to 7). Agreeing with <code>q5</code> means R is <em>not</em> easy to use, so it runs in the opposite direction to <code>q1</code> to <code>q4</code>.</p>
+<p>Before averaging, <strong>flip the numbers upside down</strong> so that 1 becomes 7 and 7 becomes 1.</p>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>The shortcut is simple</strong></p>
+</div>
+<div class="callout-content">
+<p><strong>Take the highest possible score, add 1, and subtract the answer</strong> (on a 1 to 7 scale, <code>8 - answer</code>; on a 1 to 5 scale, <code>6 - answer</code>):</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="lecture_3_files/figure-revealjs/unnamed-chunk-6-1.png" class="quarto-figure quarto-figure-center" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="validity-and-reliability" class="slide level2 smaller">
 <h2>Validity and Reliability</h2>
-<p><strong>Validity = is my variable measuring the construct that I think I am measuring?</strong></p>
+<div class="quarto-layout-panel" data-layout="[1,1]">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<h3 id="validity">Validity</h3>
+<p><em>Is my variable measuring the construct I think I am measuring?</em></p>
 <ul>
 <li>Does the measurement make sense?</li>
-<li>Would the results be reproduced with another scale measuring the same latent variable?</li>
-<li>Are the results correlated to latent variables that are related?</li>
+<li>Does it agree with other scales of the same construct?</li>
+<li>Tested <strong>only when a scale is created</strong> (not needed for validated scales)</li>
 </ul>
-<p>Validity test is only performed when a scale is created (no need for existing scales)</p>
-</section>
-<section id="validity-and-reliability-1" class="slide level2">
-<h2>Validity and Reliability</h2>
-<p><strong>Reliability = consistency of items inside a measurement</strong></p>
+<h3 id="reliability">Reliability</h3>
+<p><em>Consistency of items inside a measurement</em></p>
 <ul>
-<li>Test-retest reliability</li>
-<li>Inter-rater reliability</li>
-<li>Correlation inter-item (Cronbach’s alpha)</li>
+<li>Test-retest, inter-rater, or inter-item correlation (<strong>Cronbach’s alpha</strong>)</li>
+<li>Tested <strong>every time a scale is used</strong> (with Cronbach’s alpha)</li>
 </ul>
-<p>Reliability test is performed every time a scale is used but only using Cronbach’s alpha</p>
-</section>
-<section id="validity-and-reliability-2" class="slide level2">
-<h2>Validity and Reliability</h2>
-
-<img data-src="https://www.publichealthnotes.com/wp-content/uploads/2018/08/560px-Reliability_and_validity.svg_.png" class="quarto-figure quarto-figure-center r-stretch"></section>
-<section id="survey-example" class="slide level2 smaller">
-<h2>Survey Example</h2>
-<p><strong>Perceived Usefulness:</strong></p>
-<ul>
-<li><em>(PU1)</em> Using MS EXCEL would improve my performance in statistical analysis</li>
-<li><em>(PU2)</em> Using MS EXCEL would increase my productivity in statistical analysis</li>
-<li><em>(PU3)</em> Using MS EXCEL would enhance my effectiveness in statistical analysis</li>
-<li><em>(PU4)</em> Using MS EXCELR would make it easier for me to engage in statistical analysis</li>
-<li><em>(PU5)</em> I think using MS EXCEL is very useful for me to engage in statistical analysis</li>
-</ul>
-<p><strong>Perceived Ease-Of-Use:</strong></p>
-<ul>
-<li><em>(PEOU1)</em> I think learning to use MS EXCEL is easy</li>
-<li><em>(PEOU2)</em> I think doing what I want via MS EXCEL is easy</li>
-<li><em>(PEOU3)</em> I think becoming skilful at using MS EXCEL is easy</li>
-<li><em>(PEOU4)</em> I think using MS EXCEL is easy</li>
-</ul>
-<p><strong>Behavioural Intention:</strong></p>
-<ul>
-<li><em>(BI1)</em> Assuming I had access to MS EXCEL, I intend to use it</li>
-<li><em>(BI2)</em> Given that I had access to MS EXCEL, I predict that I would use it</li>
-</ul>
-</section>
-<section id="survey-example-1" class="slide level2">
-<h2>Survey Example</h2>
-<div class="cell" data-layout-align="default">
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div>
-<p></p><figure class=""><p></p>
-<div>
-<svg width="960" height="480" viewbox="0.00 0.00 624.70 584.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none; display: block; margin: auto auto auto auto">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 580)">
-<title>rmarkdown</title>
-<polygon fill="white" stroke="transparent" points="-4,4 -4,-580 620.7,-580 620.7,4 -4,4"></polygon>
-<!-- Perceived Ease&#45;of&#45;use -->
-<g id="node1" class="node">
-<title>Perceived Ease-of-use</title>
-<ellipse fill="none" stroke="black" cx="192.66" cy="-369" rx="97.2" ry="18"></ellipse>
-<text text-anchor="middle" x="192.66" y="-364.8" font-family="Times,serif" font-size="14.00">Perceived Ease-of-use</text>
-</g>
-<!-- Perceived Usefulness -->
-<g id="node2" class="node">
-<title>Perceived Usefulness</title>
-<ellipse fill="none" stroke="black" cx="192.66" cy="-180" rx="93.8" ry="18"></ellipse>
-<text text-anchor="middle" x="192.66" y="-175.8" font-family="Times,serif" font-size="14.00">Perceived Usefulness</text>
-</g>
-<!-- Perceived Ease&#45;of&#45;use&#45;&gt;Perceived Usefulness -->
-<g id="edge14" class="edge">
-<title>Perceived Ease-of-use-&gt;Perceived Usefulness</title>
-<path fill="none" stroke="black" d="M192.66,-350.97C192.66,-303.4 192.66,-255.82 192.66,-208.24"></path>
-<polygon fill="black" stroke="black" points="196.16,-208.09 192.66,-198.09 189.16,-208.09 196.16,-208.09"></polygon>
-</g>
-<!-- Intention to Use -->
-<g id="node3" class="node">
-<title>Intention to Use</title>
-<ellipse fill="none" stroke="black" cx="399.02" cy="-423" rx="73.02" ry="18"></ellipse>
-<text text-anchor="middle" x="399.02" y="-418.8" font-family="Times,serif" font-size="14.00">Intention to Use</text>
-</g>
-<!-- Perceived Ease&#45;of&#45;use&#45;&gt;Intention to Use -->
-<g id="edge15" class="edge">
-<title>Perceived Ease-of-use-&gt;Intention to Use</title>
-<path fill="none" stroke="black" d="M249.23,-383.68C276.93,-391 310.45,-399.86 338.65,-407.31"></path>
-<polygon fill="black" stroke="black" points="337.83,-410.71 348.39,-409.89 339.61,-403.95 337.83,-410.71"></polygon>
-</g>
-<!-- Perceived Usefulness&#45;&gt;Intention to Use -->
-<g id="edge13" class="edge">
-<title>Perceived Usefulness-&gt;Intention to Use</title>
-<path fill="none" stroke="black" d="M208.69,-197.87C244.49,-240.44 334.92,-347.97 376.5,-397.41"></path>
-<polygon fill="black" stroke="black" points="373.85,-399.7 382.97,-405.11 379.21,-395.2 373.85,-399.7"></polygon>
-</g>
-<!-- Actual Use -->
-<g id="node4" class="node">
-<title>Actual Use</title>
-<ellipse fill="none" stroke="black" cx="562.49" cy="-450" rx="54.42" ry="18"></ellipse>
-<text text-anchor="middle" x="562.49" y="-445.8" font-family="Times,serif" font-size="14.00">Actual Use</text>
-</g>
-<!-- Intention to Use&#45;&gt;Actual Use -->
-<g id="edge16" class="edge">
-<title>Intention to Use-&gt;Actual Use</title>
-<path fill="none" stroke="black" d="M460.14,-433.05C474.36,-435.43 489.49,-437.96 503.6,-440.32"></path>
-<polygon fill="black" stroke="black" points="503.23,-443.81 513.67,-442 504.38,-436.9 503.23,-443.81"></polygon>
-</g>
-<!-- PU1 -->
-<g id="node5" class="node">
-<title>PU1</title>
-<polygon fill="none" stroke="black" points="56.78,-252 2.78,-252 2.78,-216 56.78,-216 56.78,-252"></polygon>
-<text text-anchor="middle" x="29.78" y="-229.8" font-family="Times,serif" font-size="14.00">PU1</text>
-</g>
-<!-- PU1&#45;&gt;Perceived Usefulness -->
-<g id="edge1" class="edge">
-<title>PU1-&gt;Perceived Usefulness</title>
-<path fill="none" stroke="black" d="M56.99,-225.2C80.85,-217.19 116.63,-205.18 145.31,-195.56"></path>
-</g>
-<!-- PU2 -->
-<g id="node6" class="node">
-<title>PU2</title>
-<polygon fill="none" stroke="black" points="56.78,-198 2.78,-198 2.78,-162 56.78,-162 56.78,-198"></polygon>
-<text text-anchor="middle" x="29.78" y="-175.8" font-family="Times,serif" font-size="14.00">PU2</text>
-</g>
-<!-- PU2&#45;&gt;Perceived Usefulness -->
-<g id="edge2" class="edge">
-<title>PU2-&gt;Perceived Usefulness</title>
-<path fill="none" stroke="black" d="M56.99,-180C68.74,-180 83.38,-180 98.65,-180"></path>
-</g>
-<!-- PU3 -->
-<g id="node7" class="node">
-<title>PU3</title>
-<polygon fill="none" stroke="black" points="56.78,-144 2.78,-144 2.78,-108 56.78,-108 56.78,-144"></polygon>
-<text text-anchor="middle" x="29.78" y="-121.8" font-family="Times,serif" font-size="14.00">PU3</text>
-</g>
-<!-- PU3&#45;&gt;Perceived Usefulness -->
-<g id="edge3" class="edge">
-<title>PU3-&gt;Perceived Usefulness</title>
-<path fill="none" stroke="black" d="M56.99,-134.8C80.85,-142.81 116.63,-154.82 145.31,-164.44"></path>
-</g>
-<!-- PU4 -->
-<g id="node8" class="node">
-<title>PU4</title>
-<polygon fill="none" stroke="black" points="56.78,-90 2.78,-90 2.78,-54 56.78,-54 56.78,-90"></polygon>
-<text text-anchor="middle" x="29.78" y="-67.8" font-family="Times,serif" font-size="14.00">PU4</text>
-</g>
-<!-- PU4&#45;&gt;Perceived Usefulness -->
-<g id="edge4" class="edge">
-<title>PU4-&gt;Perceived Usefulness</title>
-<path fill="none" stroke="black" d="M56.99,-89.59C86.99,-109.74 135.84,-142.53 165.73,-162.59"></path>
-</g>
-<!-- PU5 -->
-<g id="node9" class="node">
-<title>PU5</title>
-<polygon fill="none" stroke="black" points="56.78,-36 2.78,-36 2.78,0 56.78,0 56.78,-36"></polygon>
-<text text-anchor="middle" x="29.78" y="-13.8" font-family="Times,serif" font-size="14.00">PU5</text>
-</g>
-<!-- PU5&#45;&gt;Perceived Usefulness -->
-<g id="edge5" class="edge">
-<title>PU5-&gt;Perceived Usefulness</title>
-<path fill="none" stroke="black" d="M50.39,-36.19C53.48,-39.11 56.62,-42.12 59.56,-45 101.73,-86.3 149.91,-136.26 174.79,-162.29"></path>
-</g>
-<!-- PEOU1 -->
-<g id="node10" class="node">
-<title>PEOU1</title>
-<polygon fill="none" stroke="black" points="59.34,-468 0.22,-468 0.22,-432 59.34,-432 59.34,-468"></polygon>
-<text text-anchor="middle" x="29.78" y="-445.8" font-family="Times,serif" font-size="14.00">PEOU1</text>
-</g>
-<!-- PEOU1&#45;&gt;Perceived Ease&#45;of&#45;use -->
-<g id="edge6" class="edge">
-<title>PEOU1-&gt;Perceived Ease-of-use</title>
-<path fill="none" stroke="black" d="M59.54,-435.52C87.2,-421.59 128.99,-400.55 158.14,-385.88"></path>
-</g>
-<!-- PEOU2 -->
-<g id="node11" class="node">
-<title>PEOU2</title>
-<polygon fill="none" stroke="black" points="59.34,-414 0.22,-414 0.22,-378 59.34,-378 59.34,-414"></polygon>
-<text text-anchor="middle" x="29.78" y="-391.8" font-family="Times,serif" font-size="14.00">PEOU2</text>
-</g>
-<!-- PEOU2&#45;&gt;Perceived Ease&#45;of&#45;use -->
-<g id="edge7" class="edge">
-<title>PEOU2-&gt;Perceived Ease-of-use</title>
-<path fill="none" stroke="black" d="M59.54,-391.17C76.44,-388.34 98.62,-384.61 119.97,-381.03"></path>
-</g>
-<!-- PEOU3 -->
-<g id="node12" class="node">
-<title>PEOU3</title>
-<polygon fill="none" stroke="black" points="59.34,-360 0.22,-360 0.22,-324 59.34,-324 59.34,-360"></polygon>
-<text text-anchor="middle" x="29.78" y="-337.8" font-family="Times,serif" font-size="14.00">PEOU3</text>
-</g>
-<!-- PEOU3&#45;&gt;Perceived Ease&#45;of&#45;use -->
-<g id="edge8" class="edge">
-<title>PEOU3-&gt;Perceived Ease-of-use</title>
-<path fill="none" stroke="black" d="M59.54,-346.83C76.44,-349.66 98.62,-353.39 119.97,-356.97"></path>
-</g>
-<!-- PEOU4 -->
-<g id="node13" class="node">
-<title>PEOU4</title>
-<polygon fill="none" stroke="black" points="59.34,-306 0.22,-306 0.22,-270 59.34,-270 59.34,-306"></polygon>
-<text text-anchor="middle" x="29.78" y="-283.8" font-family="Times,serif" font-size="14.00">PEOU4</text>
-</g>
-<!-- PEOU4&#45;&gt;Perceived Ease&#45;of&#45;use -->
-<g id="edge9" class="edge">
-<title>PEOU4-&gt;Perceived Ease-of-use</title>
-<path fill="none" stroke="black" d="M59.54,-302.48C87.2,-316.41 128.99,-337.45 158.14,-352.12"></path>
-</g>
-<!-- BI1 -->
-<g id="node14" class="node">
-<title>BI1</title>
-<polygon fill="none" stroke="black" points="56.78,-576 2.78,-576 2.78,-540 56.78,-540 56.78,-576"></polygon>
-<text text-anchor="middle" x="29.78" y="-553.8" font-family="Times,serif" font-size="14.00">BI1</text>
-</g>
-<!-- BI1&#45;&gt;Intention to Use -->
-<g id="edge10" class="edge">
-<title>BI1-&gt;Intention to Use</title>
-<path fill="none" stroke="black" d="M56.8,-554C105.12,-545.79 210.93,-524.06 289.76,-481 308.29,-470.88 307.59,-460.75 325.76,-450 334.17,-445.02 343.66,-440.69 352.93,-437.03"></path>
-</g>
-<!-- BI2 -->
-<g id="node15" class="node">
-<title>BI2</title>
-<polygon fill="none" stroke="black" points="56.78,-522 2.78,-522 2.78,-486 56.78,-486 56.78,-522"></polygon>
-<text text-anchor="middle" x="29.78" y="-499.8" font-family="Times,serif" font-size="14.00">BI2</text>
-</g>
-<!-- BI2&#45;&gt;Intention to Use -->
-<g id="edge11" class="edge">
-<title>BI2-&gt;Intention to Use</title>
-<path fill="none" stroke="black" d="M56.9,-498.24C116.54,-485.08 263.79,-452.61 343.94,-434.93"></path>
-</g>
-<!-- AU -->
-<g id="node16" class="node">
-<title>AU</title>
-<polygon fill="none" stroke="black" points="426.02,-495 372.02,-495 372.02,-459 426.02,-459 426.02,-495"></polygon>
-<text text-anchor="middle" x="399.02" y="-472.8" font-family="Times,serif" font-size="14.00">AU</text>
-</g>
-<!-- AU&#45;&gt;Actual Use -->
-<g id="edge12" class="edge">
-<title>AU-&gt;Actual Use</title>
-<path fill="none" stroke="black" d="M426.32,-472.6C449.91,-468.66 485.11,-462.77 513.68,-457.99"></path>
-</g>
-</g>
-</svg>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="https://www.publichealthnotes.com/wp-content/uploads/2018/08/560px-Reliability_and_validity.svg_.png" class="quarto-figure quarto-figure-center"></p>
+</figure>
 </div>
-<p></p></figure><p></p>
+</div>
+</div>
 </div>
 </div>
 </div>
 </section>
-<section id="accessing-your-data" class="slide level2">
-<h2>Accessing your Data</h2>
-<p>From a Google Form</p>
-<ol type="1">
-<li>Login Google Account (be sure to use the DCU account)</li>
-<li>Go to Drive</li>
-<li>Click on your Survey form</li>
-<li>Click on Response</li>
-<li>Download Response Spreadsheet as .csv</li>
-</ol>
-<p>From a Qualtrics survey</p>
-<ol type="1">
-<li>Login Qualtrics (DCU login/pwd) <a href="https://dcusurveys.qualtrics.com/" class="uri">https://dcusurveys.qualtrics.com/</a></li>
-<li>Click on Data &amp; Analysis</li>
-<li>Click on Export &amp; Import &gt; Export Data…&gt; CSV (Use numeric values)</li>
-</ol>
+<section id="why-reliability-matters-a-real-example" class="slide level2 smaller">
+<h2>Why Reliability Matters: A Real Example</h2>
+<p>In <code>organisation_alpha.xlsx</code>, items <code>q1</code> to <code>q9</code> (1 to 5 scale) measure job satisfaction. Without checking reliability first, reverse-coded items (<code>q4</code>, <code>q5</code>, <code>q8</code>, <code>q9</code>) ruin the score:</p>
+
+<img data-src="lecture_3_files/figure-revealjs/unnamed-chunk-8-1.png" class="quarto-figure quarto-figure-center r-stretch" width="960"><p>In Part 2, you will detect and fix this automatically in R.</p>
+</section>
+<section id="convergent-and-discriminant-validity" class="slide level2 smaller">
+<h2>Convergent and Discriminant Validity</h2>
+<p>When creating or adapting a scale, researchers test whether the scale behaves as theory predicts:</p>
+<div style="display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 1.2rem; align-items: center;">
+<div>
+<ul>
+<li><strong>Convergent validity</strong>: strong correlation with another scale measuring the same construct.</li>
+<li><strong>Discriminant validity</strong>: weak correlation with an unrelated construct.</li>
+<li><strong>Construct validity</strong>: items group onto their expected latent factors (Factor Analysis).</li>
+</ul>
+</div>
+<div>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="lecture_3_files/figure-revealjs/unnamed-chunk-9-1.png" class="quarto-figure quarto-figure-center" width="556"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Rule of thumb for your PhD</strong></p>
+</div>
+<div class="callout-content">
+<p>If you use a published, validated scale, cite its source and check <strong>reliability</strong> (Cronbach’s alpha) on your own sample.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="online-surveys-recruitment" class="slide level2">
+<h2>Online Surveys &amp; Recruitment</h2>
+<div class="quarto-layout-panel" data-layout="[1,1]">
+<div class="quarto-layout-row">
+<div id="first-column" class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<h3 id="survey-software">Survey Software</h3>
+<ul>
+<li><strong>Google Forms</strong> (DCU account)</li>
+<li><strong>Qualtrics</strong> (<a href="https://dcusurveys.qualtrics.com/" class="uri">https://dcusurveys.qualtrics.com/</a>, DCU account)</li>
+<li>SurveyMonkey, LimeSurvey, Zoho, Gorilla <em>(paid)</em></li>
+</ul>
+</div>
+<div id="first-column" class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<h3 id="participant-platforms">Participant Platforms</h3>
+<ul>
+<li><strong>Prolific</strong> (prolific.com, worldwide)</li>
+<li><strong>Amazon MTurk</strong> (mturk.com, mainly US/India)</li>
+<li>Qualtrics &amp; SurveyMonkey panels</li>
+</ul>
+</div>
+</div>
+</div>
 <div class="callout callout-important callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -668,27 +610,85 @@ Damien Dupré | DCU Business School
 </div>
 <div class="callout-content">
 <ul>
-<li>Always save the unmodified raw version of your data on the cloud (e.g., google drive, dropbox, one drive, …)</li>
-<li>Make sure you can download them as a .csv file.</li>
+<li>Always ask for <strong>age</strong> and <strong>gender</strong> in a survey (needed for your Method section)</li>
+<li>Email/contact-list recruitment typically gets a <strong>10% to 15%</strong> response rate</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="accessing-your-raw-data" class="slide level2">
+<h2>Accessing Your Raw Data</h2>
+<div class="quarto-layout-panel" data-layout="[1,1]">
+<div class="quarto-layout-row">
+<div id="first-column" class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<h3 id="from-google-forms">From Google Forms</h3>
+<ol type="1">
+<li>Log in to your DCU Account</li>
+<li>Open Drive and click your Survey form</li>
+<li>Click <strong>Responses</strong></li>
+<li>Download the response spreadsheet as <strong><code>.csv</code></strong></li>
+</ol>
+</div>
+<div id="second-column" class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<h3 id="from-qualtrics">From Qualtrics</h3>
+<ol type="1">
+<li>Log in at <a href="https://dcusurveys.qualtrics.com/" class="uri">https://dcusurveys.qualtrics.com/</a></li>
+<li>Click <strong>Data &amp; Analysis</strong></li>
+<li><strong>Export &amp; Import &gt; Export Data… &gt; CSV</strong> <em>(Use numeric values)</em></li>
+</ol>
+</div>
+</div>
+</div>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Golden Rule of Raw Data</strong></p>
+</div>
+<div class="callout-content">
+<ul>
+<li>Always save an <strong>unmodified raw copy</strong> of your data in the cloud (Google Drive, OneDrive, …)</li>
+<li>Never edit your raw <code>.csv</code> file by hand; <strong>clean and transform it with code instead</strong>.</li>
 </ul>
 </div>
 </div>
 </div>
 </section></section>
 <section>
-<section id="cleaning-data" class="title-slide slide level1 center">
-<h1>2. Cleaning Data</h1>
+<section id="clean-tidy-data" class="title-slide slide level1 center">
+<h1>2. Clean &amp; Tidy Data</h1>
 
 </section>
-<section id="an-essential-step" class="slide level2">
-<h2>An Essential Step</h2>
-<p><strong>Cleaning Data means removing any non-essential feature included in the spreadsheet</strong></p>
+<section id="cleaning-data-an-essential-step" class="slide level2">
+<h2>Cleaning Data: An Essential Step</h2>
+<p><strong>Cleaning Data means removing any non-essential feature from a raw file so it becomes a clean rectangular table.</strong></p>
+<div class="quarto-layout-panel" data-layout="[1.1,0.9]">
+<div class="quarto-layout-row">
+<div id="first-column" class="quarto-layout-cell" style="flex-basis: 55.0%;justify-content: flex-start;">
+<p>Why clean data <strong>with code</strong> instead of editing cells in Excel?</p>
 <ul>
-<li><p>If you don’t have big data… then use Microsoft Excel!</p></li>
-<li><p>If you do have big data, then use R or Python.</p></li>
+<li>Your <strong>raw file stays untouched</strong></li>
+<li>Every cleaning step is <strong>recorded in plain text</strong>, so anyone can reproduce it</li>
+<li>When new data arrive, <strong>run the same script again</strong></li>
 </ul>
-
-<img data-src="https://miro.medium.com/max/624/1*FAzumPnvzKUDolMG7SNcHw.png" class="quarto-figure quarto-figure-center r-stretch"></section>
+</div>
+<div id="second-column" class="quarto-layout-cell" style="flex-basis: 45.0%;justify-content: flex-start;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="https://miro.medium.com/max/624/1*FAzumPnvzKUDolMG7SNcHw.png" class="quarto-figure quarto-figure-center" style="width:90.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
 <section id="question-from-kareem" class="slide level2">
 <h2>Question from Kareem</h2>
 
@@ -702,345 +702,1306 @@ Damien Dupré | DCU Business School
 <h2>Answer from Michael</h2>
 
 <img data-src="https://raw.githubusercontent.com/damien-dupre/img/main/clean_answer.png" class="quarto-figure quarto-figure-center r-stretch"></section>
-<section id="use-a-name-convention" class="slide level2">
-<h2>Use a Name Convention</h2>
-<p>An addition to Michael’s list would be to transform headers with a proper naming convention</p>
-<p>My suggestion is <strong>snake_case</strong>: all small letter and words separated by “_”</p>
+<section id="use-a-naming-convention-snake_case" class="slide level2">
+<h2>Use a Naming Convention (snake_case)</h2>
+<p>In addition to Michael’s list, give every column a consistent naming convention.</p>
+<p>The standard in R is <strong>snake_case</strong>: all lowercase letters, words separated by <code>_</code>.</p>
 
-<img data-src="https://raw.githubusercontent.com/damien-dupre/img/main/name_convention.jpg" class="quarto-figure quarto-figure-center r-stretch"></section>
-<section id="to-clean-data" class="slide level2">
-<h2>To Clean Data …</h2>
-<h4 id="ditch-the-chart-and-all-non-values">1. Ditch the chart and all non values</h4>
-<p>Charts can mess up with other software</p>
-<h4 id="column-headings-in-row-1">2. Column headings in row 1</h4>
-<p>No more than 1 heading row and remove blanks</p>
-<h4 id="columns-start-at-column-a">3. Columns start at column A</h4>
-<p>Remove blanks before data</p>
-<h4 id="use-a-naming-convention">4. Use a naming convention</h4>
-<p>snake_case is preferable but any would do</p>
-<h4 id="save-as-.csv-file">5. Save as .csv file</h4>
-<p>Better format and keeps only the current sheet</p>
+<img data-src="https://raw.githubusercontent.com/damien-dupre/img/main/name_convention.jpg" class="quarto-figure quarto-figure-center r-stretch" style="width:60.0%"></section>
+<section id="the-5-rules-to-clean-data" class="slide level2">
+<h2>The 5 Rules to Clean Data</h2>
+<ol type="1">
+<li><strong>Ditch charts, titles, and non-values</strong>: decorative headers and notes break analysis software</li>
+<li><strong>Column headings in row 1</strong>: keep one single header row with no merged cells</li>
+<li><strong>Columns start at column A</strong>: remove empty rows, stray columns, and footer summaries</li>
+<li><strong>Use a naming convention</strong>: <code>snake_case</code> is preferred across every column</li>
+<li><strong>Save as a <code>.csv</code> file</strong>: plain-text, universal, and stores one clean table per file</li>
+</ol>
 </section>
-<section id="your-turn-1" class="slide level2" data-background="#43464B">
-<h2><i class="fa-solid fa-screwdriver-wrench" aria-label="screwdriver-wrench"></i>️ Your Turn!</h2>
-<p>On the module Loop page, got to “Lecture Data” and download the document called “unicef.xlsx”</p>
-<p><strong>Open and clean the 1st sheet of this file but only until column P, remove all other columns</strong></p>
+<section id="tidy-data" class="slide level2">
+<h2>Tidy Data</h2>
+<p>In a <strong>tidy dataset</strong>: each <strong>variable</strong> has its own column, each <strong>observation</strong> has its own row, and each <strong>value</strong> has its own cell.</p>
+
+<img data-src="https://raw.githubusercontent.com/allisonhorst/stats-illustrations/main/rstats-artwork/tidydata_1.jpg" class="quarto-figure quarto-figure-center r-stretch" style="width:70.0%"></section>
+<section id="long-or-wide" class="slide level2">
+<h2>Long or Wide?</h2>
+<div class="quarto-layout-panel" data-layout="[1,1]">
+<div class="quarto-layout-row">
+<div id="first-column" class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<h4 id="long-format-tidy">Long Format <em>(tidy)</em></h4>
+<p>Each variable has its own column; more rows.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div class="countdown" id="timer_fbd80799" data-warn-when="60" data-update-every="1" tabindex="0" style="right:0;bottom:0;">
-<div class="countdown-controls"><button class="countdown-bump-down">−</button><button class="countdown-bump-up">+</button></div>
-<code class="countdown-time"><span class="countdown-digits minutes">15</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="https://raw.githubusercontent.com/damien-dupre/img/main/long_table.png" class="quarto-figure quarto-figure-center" style="width:90.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="second-column" class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<h4 id="wide-format">Wide Format</h4>
+<p>Values of one variable are spread across several columns.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="https://raw.githubusercontent.com/damien-dupre/img/main/wide_table.png" class="quarto-figure quarto-figure-center" style="width:90.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="wide-to-long-visually-chess_llm.csv" class="slide level2">
+<h2>Wide to Long Visually: chess_llm.csv</h2>
+<p>The first two games of <code>chess_llm.csv</code> for 3 algorithms: each algorithm column folds into rows of <code>llm_algorithm</code> and <code>n_moves_to_win</code>.</p>
+
+<img data-src="lecture_3_files/figure-revealjs/unnamed-chunk-18-1.png" class="quarto-figure quarto-figure-center r-stretch" width="960"><p>Which table is the most suitable to test the following hypothesis?</p>
+<blockquote>
+<p>The average number of moves to win at a chess game is different for at least 1 of the LLM algorithms</p>
+</blockquote>
+</section></section>
+<section>
+<section id="the-5-key-transformations" class="title-slide slide level1 center">
+<h1>3. The 5 Key Transformations</h1>
+
+</section>
+<section id="extension-reduction-and-direction" class="slide level2">
+<h2>Extension, Reduction, and Direction</h2>
+<div class="quarto-layout-panel" data-layout="[1,1,1]">
+<div class="quarto-layout-row">
+<div id="first-column" class="center quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<p><strong>1. Extension</strong></p>
+<p>Create a new variable (e.g., a scale score or recoded column).</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="https://raw.githubusercontent.com/damien-dupre/img/main/extension_img.png" class="quarto-figure quarto-figure-center" style="width:95.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="second-column" class="center quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<p><strong>2. Reduction</strong></p>
+<p>Keep only the rows or columns needed for your analysis.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="https://raw.githubusercontent.com/damien-dupre/img/main/reduction_img.png" class="quarto-figure quarto-figure-center" style="width:95.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="third-column" class="center quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<p><strong>3. Direction</strong></p>
+<p>Arrange rows from lowest to highest or highest to lowest.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="https://raw.githubusercontent.com/damien-dupre/img/main/direction_img.png" class="quarto-figure quarto-figure-center" style="width:95.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="aggregation-and-combination" class="slide level2">
+<h2>Aggregation and Combination</h2>
+<div class="quarto-layout-panel" data-layout="[1,1]">
+<div class="quarto-layout-row">
+<div id="first-column" class="center quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<p><strong>4. Aggregation</strong></p>
+<p>Compute summary statistics (means, counts, SDs) for each group.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="https://raw.githubusercontent.com/damien-dupre/img/main/aggregation_img.png" class="quarto-figure quarto-figure-center" style="width:40.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="second-column" class="center quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<p><strong>5. Combination</strong></p>
+<p>Join two tables using a shared identifier column (e.g., <code>employee_code</code>).</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="https://raw.githubusercontent.com/damien-dupre/img/main/combination_img.png" class="quarto-figure quarto-figure-center" style="width:90.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>From Concepts to Code</strong></p>
+</div>
+<div class="callout-content">
+<p>You could perform all of these steps by clicking in Excel or Jamovi, leaving no record of what was changed. In Part 2, we do every single one reproducibly in <strong><i class="fa-brands fa-r-project" aria-label="r-project"></i> (via Posit Cloud), supported by AI</strong>.</p>
+</div>
+</div>
+</div>
+</section></section>
+<section id="part-2-reproducible-data-prep-in-ai" class="title-slide slide level1 center" data-background="#43464B">
+<h1>Part 2: Reproducible Data Prep in <i class="fa-brands fa-r-project" aria-label="r-project"></i> &amp; AI</h1>
+
+</section>
+
+<section>
+<section id="getting-started-with-posit-cloud-ai" class="title-slide slide level1 center">
+<h1>4. Getting Started with <i class="fa-brands fa-r-project" aria-label="r-project"></i>, Posit Cloud &amp; AI</h1>
+
+</section>
+<section id="why-instead-of-excel-and-jamovi" class="slide level2 smaller">
+<h2>Why <i class="fa-brands fa-r-project" aria-label="r-project"></i> (Instead of Excel and Jamovi)?</h2>
+<div style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.2rem; align-items: center;">
+<div>
+<p>Modern data science uses free and open-source languages (<strong><i class="fa-brands fa-python" aria-label="python"></i></strong> and <strong><i class="fa-brands fa-r-project" aria-label="r-project"></i></strong>) rather than proprietary software (SPSS, Stata, SAS) or manual menus.</p>
+<p>Why we start with <strong><i class="fa-brands fa-r-project" aria-label="r-project"></i></strong> in STA1005:</p>
+<ol type="1">
+<li><strong>Reproducible</strong>: every cleaning and transformation step is saved as code rather than manual clicks</li>
+<li><strong>Built for statistics and papers</strong>: advanced statistical packages and Quarto publishing</li>
+<li><strong>Readable with AI</strong>: clear <code>tidyverse</code> verbs that AI writes accurately and you can check line by line</li>
+<li><strong>Free and open</strong>: supported by an active community</li>
+</ol>
+<h4 id="so-lets-user">So let’s useR!</h4>
+</div>
+<div>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="https://raw.githubusercontent.com/allisonhorst/stats-illustrations/main/rstats-artwork/r_first_then.png" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<div style="font-size: 55%; text-align: center; color: #555;">
+<p>Artwork by <span class="citation" data-cites="allison_horst">@allison_horst</span></p>
+</div>
+</div>
+</div>
+</section>
+<section id="what-are-and-rstudio" class="slide level2">
+<h2>What are <i class="fa-brands fa-r-project" aria-label="r-project"></i> and RStudio?</h2>
+<p>First-time users often confuse the two:</p>
+<ul>
+<li><strong><i class="fa-brands fa-r-project" aria-label="r-project"></i></strong> is the name of the programming language (<strong>the car’s engine</strong>)</li>
+<li><strong>RStudio</strong> is the interface where you write and run <i class="fa-brands fa-r-project" aria-label="r-project"></i> code (<strong>the car’s dashboard</strong>)</li>
+</ul>
+<div class="quarto-layout-panel" data-layout="[1,1]">
+<div class="quarto-layout-row">
+<div id="first-column" class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<p><i class="fa-brands fa-r-project" aria-label="r-project"></i>: The engine</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="https://raw.githubusercontent.com/damien-dupre/img/main/car_motor.jpeg" class="quarto-figure quarto-figure-center" style="width:85.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="second-column" class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<p>RStudio: The dashboard</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="https://raw.githubusercontent.com/damien-dupre/img/main/car_dashboard.jpeg" class="quarto-figure quarto-figure-center" style="width:85.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="time-to-enter" class="slide level2">
+<h2>Time to Enter…</h2>
+
+<img data-src="https://raw.githubusercontent.com/damien-dupre/img/main/the_matrix.gif" class="quarto-figure quarto-figure-center r-stretch" style="width:85.0%"></section>
+<section id="posit-cloud-rstudio-in-your-browser" class="slide level2">
+<h2>Posit Cloud: RStudio in Your Browser</h2>
+<div class="quarto-layout-panel" data-layout="[1,1]">
+<div class="quarto-layout-row">
+<div id="first-column" class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<p>No local installation is required. In your web browser, go to <a href="https://posit.cloud/" class="uri">https://posit.cloud/</a>:</p>
+<ol type="1">
+<li><strong>Sign up</strong> for a free account</li>
+<li>In your workspace, click <strong>New Project &gt; New RStudio Project</strong></li>
+</ol>
+</div>
+<div id="second-column" class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="https://miro.medium.com/max/1400/1*JBHNRwGr3ZiyBzYWpvH6zg.png" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Copy code from these slides</strong></p>
+</div>
+<div class="callout-content">
+<p>Open <a href="https://damien-dupre.github.io/STA1005/lectures/lecture_3" class="uri">https://damien-dupre.github.io/STA1005/lectures/lecture_3</a> in another tab and hover over any code block to copy it.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="the-4-panes-of-rstudio" class="slide level2 smaller">
+<h2>The 4 Panes of RStudio</h2>
+<div class="quarto-layout-panel" data-layout="[1,1]">
+<div class="quarto-layout-row">
+<div id="first-column" class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<p>When you open a new script (<code>File &gt; New File &gt; R Script</code>), RStudio shows 4 panes:</p>
+<ul>
+<li><strong>Code Editor</strong> <em>(top-left)</em>: where you write and <strong>save</strong> your <code>.R</code> script</li>
+<li><strong>Console</strong> <em>(bottom-left)</em>: runs code, prints results and status (<code>&gt;</code> ready, <code>+</code> incomplete; press <kbd>Esc</kbd>)</li>
+<li><strong>Environment</strong> <em>(top-right)</em>: lists all loaded data objects (rows &amp; columns)</li>
+<li><strong>Files / Plots / Packages / Help</strong> <em>(bottom-right)</em>: uploads, charts, packages, and <code>?</code> help</li>
+</ul>
+</div>
+<div id="second-column" class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="https://raw.githubusercontent.com/damien-dupre/img/main/rstudio_panes.png" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-warning callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>The Console doesn’t save!</strong></p>
+</div>
+<div class="callout-content">
+<p>Always write your code in an <strong>R script (<code>.R</code>)</strong> in the Code Editor, never directly in the Console.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="running-code-in-an-script" class="slide level2 smaller">
+<h2>Running Code in an <i class="fa-brands fa-r-project" aria-label="r-project"></i> Script</h2>
+<div style="display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 1.2rem; align-items: start;">
+<div>
+<p>Create a script with <strong>File &gt; New File &gt; R Script</strong>.</p>
+<p>Place your cursor on a line (or highlight several lines) and press:</p>
+<ul>
+<li><kbd>Ctrl</kbd> + <kbd>Enter</kbd> <em>(Windows)</em></li>
+<li><kbd>Cmd</kbd> + <kbd>Enter</kbd> <em>(Mac)</em></li>
+<li>Or click the <strong>Run</strong> button</li>
+</ul>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Lines starting with # are comments</span></span>
+<span id="cb1-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">+</span> <span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">paste</span>(<span class="st">"R"</span>, <span class="st">"is"</span>, <span class="st">"reproducible"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "R is reproducible"</code></pre>
+</div>
+</div>
+</div>
+<div>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="https://raw.githubusercontent.com/damien-dupre/img/main/rstudio_run.gif" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="r-packages-apps-for-your-phone" class="slide level2">
+<h2>R Packages: Apps for Your Phone</h2>
+<p>R packages extend the functionality of <i class="fa-brands fa-r-project" aria-label="r-project"></i>, like apps you download onto a mobile phone:</p>
+<div class="quarto-layout-panel" data-layout="[1,1]">
+<div class="quarto-layout-row">
+<div id="first-column" class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<p><i class="fa-brands fa-r-project" aria-label="r-project"></i> = a new phone</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="https://raw.githubusercontent.com/damien-dupre/img/main/phone_design.jpeg" class="quarto-figure quarto-figure-center" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="second-column" class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<p>R packages = apps you install</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="https://raw.githubusercontent.com/damien-dupre/img/main/phone_apps.jpeg" class="quarto-figure quarto-figure-center" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="r-packages-apps-for-your-phone-1" class="slide level2">
+<h2>R Packages: Apps for Your Phone</h2>
+<h3 id="install-once-per-project"><strong>Install once</strong> per project:</h3>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"tidyverse"</span>, <span class="st">"janitor"</span>, <span class="st">"psych"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<h3 id="load-every-session-at-the-top-of-your-script"><strong>Load every session</strong> at the top of your script:</h3>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb6-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl)</span>
+<span id="cb6-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(janitor)</span>
+<span id="cb6-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(psych)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="functions-objects-and-values" class="slide level2">
+<h2>Functions, Objects, and Values</h2>
+<p><strong>Functions</strong> take inputs (arguments) and return an output:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">seq</span>(<span class="at">from =</span> <span class="dv">1</span>, <span class="at">to =</span> <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1]  1  2  3  4  5  6  7  8  9 10</code></pre>
+</div>
+</div>
+<p><strong>Objects</strong> are named boxes created with <code>&lt;-</code> (use <code>snake_case</code> names):</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="" aria-hidden="true" tabindex="-1"></a>my_limit <span class="ot">&lt;-</span> <span class="dv">5</span></span>
+<span id="cb9-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">seq</span>(<span class="at">from =</span> <span class="dv">1</span>, <span class="at">to =</span> my_limit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1 2 3 4 5</code></pre>
+</div>
+</div>
+</section>
+<section id="the-pipe-operator" class="slide level2">
+<h2>The Pipe Operator (|&gt;)</h2>
+<p>We chain steps from top to bottom with the <strong>pipe</strong> <code>|&gt;</code> (read as <strong>“and then”</strong>):</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Take organisation_beta, AND THEN show the first 3 rows</span></span>
+<span id="cb11-2"><a href="" aria-hidden="true" tabindex="-1"></a>organisation_beta <span class="sc">|&gt;</span></span>
+<span id="cb11-3"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 12
+  employee gender location   perf salary js_score salary_c perf_c IrvFr IrvAus
+     &lt;dbl&gt; &lt;chr&gt;  &lt;chr&gt;     &lt;dbl&gt;  &lt;dbl&gt;    &lt;dbl&gt; &lt;chr&gt;    &lt;chr&gt;  &lt;dbl&gt;  &lt;dbl&gt;
+1        1 female France    0.627 28877.     5.06 low      low        1      0
+2        2 male   Australia 5.68  29597.     6.64 low      medium     0      1
+3        3 male   France    4.31  29533.     6.12 low      medium     1      0
+# ℹ 2 more variables: C1 &lt;dbl&gt;, C2 &lt;dbl&gt;</code></pre>
+</div>
+</div>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Keyboard shortcut</strong></p>
+</div>
+<div class="callout-content">
+<p>Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> <em>(Windows)</em> or <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> <em>(Mac)</em> to insert the pipe.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="uploading-importing-data" class="slide level2 smaller">
+<h2>Uploading &amp; Importing Data</h2>
+<p>Posit Cloud runs on a remote server, so opening your data takes <strong>two steps</strong>:</p>
+<div style="display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 1.2rem; align-items: start;">
+<div>
+<p><strong>1. Upload the file</strong></p>
+<p>In the <strong>Files</strong> pane, click <strong>Upload</strong> and choose your <code>.csv</code> or <code>.xlsx</code> file.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="https://community-cdn.rstudio.com/uploads/default/original/2X/9/91a128299a9d910f84279be9ecd89b60aa15f20b.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div>
+<p><strong>2. Read it with code</strong></p>
+<p>Load it in your script so it runs every time:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb13-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl)</span>
+<span id="cb13-3"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Read a .csv file</span></span>
+<span id="cb13-5"><a href="" aria-hidden="true" tabindex="-1"></a>organisation_beta <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"organisation_beta.csv"</span>)</span>
+<span id="cb13-6"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Read a specific sheet of an .xlsx file</span></span>
+<span id="cb13-8"><a href="" aria-hidden="true" tabindex="-1"></a>organisation_alpha <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(</span>
+<span id="cb13-9"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="st">"organisation_alpha.xlsx"</span>,</span>
+<span id="cb13-10"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">sheet =</span> <span class="st">"list_employees_2020"</span></span>
+<span id="cb13-11"><a href="" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="callout callout-warning callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Always distinguish <strong>values</strong> from <strong>object names</strong>:</strong></p>
+</div>
+<div class="callout-content">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="table caption-top" style="font-size: 14px; margin-left: auto; margin-right: auto;">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Syntax</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Meaning</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Number</td>
+<td style="text-align: left;">Numeric value</td>
+<td style="text-align: left;">30000, 4.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Text in quotes</td>
+<td style="text-align: left;">Character value</td>
+<td style="text-align: left;">"Ireland", "female"</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Word without quotes</td>
+<td style="text-align: left;">Object / column</td>
+<td style="text-align: left;">organisation_beta, salary</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="always-inspect-your-data-first" class="slide level2">
+<h2>Always Inspect Your Data First</h2>
+<p>Right after reading a file, inspect its structure before doing anything else:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(organisation_beta)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 20
+Columns: 12
+$ employee &lt;dbl&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18…
+$ gender   &lt;chr&gt; "female", "male", "male", "female", "female", "female", "male…
+$ location &lt;chr&gt; "France", "Australia", "France", "Ireland", "France", "Austra…
+$ perf     &lt;dbl&gt; 0.6266134, 5.6755741, 4.3067462, 1.7237261, 6.5076298, 4.8529…
+$ salary   &lt;dbl&gt; 28876.89, 29597.12, 29533.34, 30779.97, 29916.63, 30253.32, 2…
+$ js_score &lt;dbl&gt; 5.057311, 6.642440, 6.119694, 9.482198, 8.883347, 7.015606, 4…
+$ salary_c &lt;chr&gt; "low", "low", "low", "high", "low", "high", "high", "high", "…
+$ perf_c   &lt;chr&gt; "low", "medium", "medium", "low", "high", "medium", "medium",…
+$ IrvFr    &lt;dbl&gt; 1, 0, 1, -1, 1, 0, 1, -1, 0, 0, -1, 0, 1, -1, 0, -1, -1, 1, 0…
+$ IrvAus   &lt;dbl&gt; 0, 1, 0, -1, 0, 1, 0, -1, 1, 1, -1, 1, 0, -1, 1, -1, -1, 0, 1…
+$ C1       &lt;dbl&gt; -1, 0, 0, -1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 1, 1
+$ C2       &lt;dbl&gt; 1, -2, -2, 1, 1, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, …</code></pre>
+</div>
+</div>
+</section>
+<section id="writing-r-code-with-ai" class="slide level2 smaller">
+<h2>Writing R Code with AI</h2>
+<p>Recall our rule from Lecture 1:</p>
+<blockquote>
+<p><strong>AI may propose. Only reproducible evidence decides.</strong></p>
+</blockquote>
+<ul>
+<li>With Excel or Jamovi, AI can only tell you where to click, and manual clicks leave no record of what was done.</li>
+<li>With <strong>R</strong>, AI drafts code that <strong>you</strong> run in Posit Cloud and check against the data.</li>
+</ul>
+<div class="cell" data-reveal="true" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class=""><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart LR
+  A["Describe schema&lt;br&gt;&amp; goal"] --&gt; B["AI drafts&lt;br&gt;R code"]
+  B --&gt; C["Run in&lt;br&gt;Posit Cloud"]
+  C --&gt; D["Inspect &amp;&lt;br&gt;verify output"]
+  D -- "Error or wrong result" --&gt; B
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p>You do not need to memorise every R function. Know what transformation you want, read the code, and check the output.</p>
+</section>
+<section id="how-to-prompt-ai-for-clean-r-code" class="slide level2 smaller">
+<h2>How to Prompt AI for Clean R Code</h2>
+<p>Include <strong>four elements</strong> in your prompt to ChatGPT, Claude, or Gemini:</p>
+<ol type="1">
+<li><strong>Tool and style</strong>: <em>“Write R code using <code>tidyverse</code> and the native pipe <code>|&gt;</code>.”</em></li>
+<li><strong>Your data structure</strong> <em>(not the raw file)</em>: paste the output of <code>glimpse(my_data)</code></li>
+<li><strong>Your exact goal</strong>: name the columns and the transformation you want</li>
+<li><strong>Comments</strong>: <em>“Add a short comment above each step so I can check it.”</em></li>
+</ol>
+<div class="callout callout-warning callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Protect participant privacy</strong></p>
+</div>
+<div class="callout-content">
+<p>Simulated or public class datasets are safe to use here, but <strong>never upload real participants’ data</strong> to an AI tool without checking your ethics approval and DCU’s approved tools. Share only the <strong>column names, variable types, and two or three synthetic rows</strong>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="how-to-solve-your-problems" class="slide level2 smaller">
+<h2>How to Solve Your pRoblems</h2>
+<div class="quarto-layout-panel" data-layout="[1,0.7]">
+<div class="quarto-layout-row">
+<div id="first-column" class="quarto-layout-cell" style="flex-basis: 58.8%;justify-content: flex-start;">
+<dl>
+<dt>Read the red error message</dt>
+<dd>
+Check for typos, missing quotes, missing commas, or a forgotten <code>library(tidyverse)</code>.
+</dd>
+<dt>Inspect your object</dt>
+<dd>
+Run <code>glimpse(my_data)</code> or <code>names(my_data)</code> to verify the column names and types.
+</dd>
+<dt>Check the documentation</dt>
+<dd>
+Type <code>?filter</code> or press <kbd>F1</kbd> on a function name.
+</dd>
+<dt>Debug with AI</dt>
+<dd>
+Paste your <strong>code</strong>, your <strong><code>glimpse()</code> output</strong>, and the <strong>exact error message</strong>, then run and check the suggested fix.
+</dd>
+</dl>
+</div>
+<div id="second-column" class="quarto-layout-cell" style="flex-basis: 41.2%;justify-content: flex-start;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="https://raw.githubusercontent.com/damien-dupre/img/main/meme_error.webp" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
 </div>
 </div>
 </div>
 </section></section>
 <section>
-<section id="transform-data" class="title-slide slide level1 center">
-<h1>3. Transform Data</h1>
+<section id="live-demo" class="title-slide slide level1 center" data-background="#43464B">
+<h1>Live Demo</h1>
 
 </section>
-<section id="master-the-key-transformations" class="slide level2">
-<h2>Master the Key Transformations</h2>
-<div class="quarto-layout-panel" data-layout="[1,1]">
-<div class="quarto-layout-row">
-<div id="first-column" class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<section id="your-turn-step-1-set-up-posit-cloud" class="slide level2 smaller" data-background="#43464B">
+<h2><i class="fa-solid fa-screwdriver-wrench" aria-label="screwdriver-wrench"></i>️ Your Turn! Step 1: Set Up Posit Cloud</h2>
 <ol type="1">
-<li>Extension</li>
+<li><strong>Download the file</strong>: On Loop, go to <strong>Lecture Data</strong> and download <code>organisation_beta.csv</code> to your computer.</li>
+<li><strong>Open Posit Cloud</strong>: Go to <a href="https://posit.cloud/" class="uri">https://posit.cloud/</a>, log in, click <strong>New Project</strong> (top-right), and pick <strong>New RStudio Project</strong>.</li>
+<li><strong>Upload the file</strong>: In the <strong>bottom-right pane</strong> (<strong>Files</strong> tab), click <strong>Upload</strong>, select <code>organisation_beta.csv</code>, and click <strong>OK</strong>.</li>
+<li><strong>Open a script</strong>: Click <strong>File &gt; New File &gt; R Script</strong> (a blank page opens in the top-left pane).</li>
+<li><strong>Paste and run</strong>: Hover over the code below to copy it, paste it into your script, highlight all lines, and press <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Enter</kbd>:</li>
 </ol>
-<p><br></p>
-<ol start="2" type="1">
-<li>Reduction</li>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"tidyverse"</span>, <span class="st">"janitor"</span>, <span class="st">"psych"</span>))</span>
+<span id="cb16-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb16-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl)</span>
+<span id="cb16-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(janitor)</span>
+<span id="cb16-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(psych)</span>
+<span id="cb16-6"><a href="" aria-hidden="true" tabindex="-1"></a>organisation_beta <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"organisation_beta.csv"</span>)</span>
+<span id="cb16-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(organisation_beta)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div style="max-width: 72%; font-size: 88%;">
+<p><em>Wait until the red stop sign disappears and <code>&gt;</code> returns in the Console</em></p>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="countdown" id="timer_64a41b8d" data-warn-when="60" data-update-every="1" tabindex="0" style="right:0.5em;bottom:0em;">
+<div class="countdown-controls"><button class="countdown-bump-down">−</button><button class="countdown-bump-up">+</button></div>
+<code class="countdown-time"><span class="countdown-digits minutes">05</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
+</div>
+</div>
+</div>
+</section>
+<section id="your-turn-with-ai-step-2" class="slide level2 smaller" data-background="#43464B">
+<h2><i class="fa-solid fa-robot" aria-label="robot"></i> Your Turn with AI! Step 2</h2>
+<ol type="1">
+<li><strong>Copy the table summary</strong>: In the <strong>bottom-left Console</strong>, highlight the output of <code>glimpse(organisation_beta)</code> (starting at <code>Rows: 20</code>) and press <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>C</kbd>.</li>
+<li><strong>Ask your AI assistant</strong>: Open ChatGPT, Claude, or Gemini in a new tab and send this prompt (replace the bracketed line with what you copied):</li>
 </ol>
-<p><br></p>
+<pre class="text"><code>Write R code using tidyverse and the native pipe |&gt; with a short comment above each line.
+Here is glimpse(organisation_beta):
+[paste your glimpse() output here]
+1. Check if any column has missing values (NA).
+2. Count how many employees work in each location.</code></pre>
 <ol start="3" type="1">
-<li>Direction</li>
+<li><strong>Paste and run the code</strong>: Copy the AI’s R code, paste it at the <strong>bottom of your R script</strong> (top-left pane), highlight it, and press <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Enter</kbd>.</li>
+<li><strong>Check if the AI was right</strong>: Run <code>View(organisation_beta)</code> and count the locations yourself. Do your counts match the code output?</li>
 </ol>
-<p><br></p>
-<ol start="4" type="1">
-<li>Aggregation</li>
-</ol>
-<p><br></p>
-<ol start="5" type="1">
-<li>Combination</li>
-</ol>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="countdown" id="timer_6d049530" data-warn-when="60" data-update-every="1" tabindex="0" style="right:0.5em;bottom:0.5em;">
+<div class="countdown-controls"><button class="countdown-bump-down">−</button><button class="countdown-bump-up">+</button></div>
+<code class="countdown-time"><span class="countdown-digits minutes">05</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
 </div>
-<div id="second-column" class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+</div>
+</div>
+</section></section>
+<section>
+<section id="every-part-1-concept-in" class="title-slide slide level1 center">
+<h1>5. Every Part 1 Concept in <i class="fa-brands fa-r-project" aria-label="r-project"></i></h1>
+
+</section>
+<section id="concept-to-cheat-sheet" class="slide level2 smaller">
+<h2>Concept to <i class="fa-brands fa-r-project" aria-label="r-project"></i> Cheat Sheet</h2>
+<div style="font-size: 76%;">
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Concept from Part 1</th>
+<th><i class="fa-brands fa-r-project" aria-label="r-project"></i> function</th>
+<th>Package</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Check scale reliability</strong></td>
+<td><code>alpha(items, check.keys = TRUE)</code></td>
+<td><code>psych</code></td>
+</tr>
+<tr class="even">
+<td><strong>Check validity</strong></td>
+<td><code>cor()</code>, <code>cor.test()</code>, <code>fa()</code>, <code>cfa()</code></td>
+<td><code>stats</code>, <code>psych</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Clean column names</strong></td>
+<td><code>clean_names()</code></td>
+<td><code>janitor</code></td>
+</tr>
+<tr class="even">
+<td><strong>1. Extension</strong> (new column / score)</td>
+<td><code>mutate()</code></td>
+<td><code>dplyr</code> (<code>tidyverse</code>)</td>
+</tr>
+<tr class="odd">
+<td><strong>2. Reduction</strong> (rows / columns)</td>
+<td><code>filter()</code>, <code>select()</code></td>
+<td><code>dplyr</code> (<code>tidyverse</code>)</td>
+</tr>
+<tr class="even">
+<td><strong>3. Direction</strong> (sort rows)</td>
+<td><code>arrange()</code></td>
+<td><code>dplyr</code> (<code>tidyverse</code>)</td>
+</tr>
+<tr class="odd">
+<td><strong>4. Aggregation</strong> (group summary)</td>
+<td><code>group_by()</code> + <code>summarise()</code></td>
+<td><code>dplyr</code> (<code>tidyverse</code>)</td>
+</tr>
+<tr class="even">
+<td><strong>5. Combination</strong> (join tables)</td>
+<td><code>left_join()</code></td>
+<td><code>dplyr</code> (<code>tidyverse</code>)</td>
+</tr>
+<tr class="odd">
+<td><strong>Reshape</strong> (wide ↔︎ long)</td>
+<td><code>pivot_longer()</code>, <code>pivot_wider()</code></td>
+<td><code>tidyr</code> (<code>tidyverse</code>)</td>
+</tr>
+<tr class="even">
+<td><strong>Export clean data</strong></td>
+<td><code>write_csv()</code></td>
+<td><code>readr</code> (<code>tidyverse</code>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="scales-reliability-and-validity-in" class="slide level2 smaller">
+<h2>Scales, Reliability, and Validity in <i class="fa-brands fa-r-project" aria-label="r-project"></i></h2>
+<p>Remember the reverse-coding trap from Part 1 in <code>organisation_alpha.xlsx</code> (<code>q1</code> to <code>q9</code>, 1 to 5 scale). Here is the simplest way to check and score a scale in R:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Select the scale items, then check reliability and validity</span></span>
+<span id="cb18-2"><a href="" aria-hidden="true" tabindex="-1"></a>items <span class="ot">&lt;-</span> organisation_alpha <span class="sc">|&gt;</span> <span class="fu">select</span>(q1<span class="sc">:</span>q9)</span>
+<span id="cb18-3"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">alpha</span>(items, <span class="at">check.keys =</span> <span class="cn">TRUE</span>) <span class="co"># reliability (flags reversed items)</span></span>
+<span id="cb18-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">fa</span>(items, <span class="at">nfactors =</span> <span class="dv">1</span>)         <span class="co"># validity (factor analysis)</span></span>
+<span id="cb18-6"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(scale_a, scale_b)           <span class="co"># validity (convergent / discriminant)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Reverse q4, q5, q8, q9 (6 - item) and average all 9 items</span></span>
+<span id="cb19-2"><a href="" aria-hidden="true" tabindex="-1"></a>organisation_alpha <span class="sc">|&gt;</span></span>
+<span id="cb19-3"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb19-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="at">q4 =</span> <span class="dv">6</span> <span class="sc">-</span> q4, <span class="at">q5 =</span> <span class="dv">6</span> <span class="sc">-</span> q5,</span>
+<span id="cb19-5"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="at">q8 =</span> <span class="dv">6</span> <span class="sc">-</span> q8, <span class="at">q9 =</span> <span class="dv">6</span> <span class="sc">-</span> q9,</span>
+<span id="cb19-6"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="at">survey_score =</span> (q1 <span class="sc">+</span> q2 <span class="sc">+</span> q3 <span class="sc">+</span> q4 <span class="sc">+</span> q5 <span class="sc">+</span> q6 <span class="sc">+</span> q7 <span class="sc">+</span> q8 <span class="sc">+</span> q9) <span class="sc">/</span> <span class="dv">9</span></span>
+<span id="cb19-7"><a href="" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb19-8"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(employee_code, q1, q4, q9, survey_score) <span class="sc">|&gt;</span></span>
+<span id="cb19-9"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 5
+  employee_code    q1    q4    q9 survey_score
+  &lt;chr&gt;         &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;        &lt;dbl&gt;
+1 0EWwT             4     4     4         4.11
+2 UZQso             2     2     4         2.33
+3 A1xvL             3     3     3         2.44</code></pre>
+</div>
+</div>
+</section>
+<section id="cleaning-data-in" class="slide level2 smaller">
+<h2>Cleaning Data in <i class="fa-brands fa-r-project" aria-label="r-project"></i></h2>
+<div style="display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 1.2rem; align-items: center;">
+<div>
+<p><code>clean_names()</code> (from <code>janitor</code>) converts messy column headers into <code>snake_case</code>:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="" aria-hidden="true" tabindex="-1"></a>messy_table <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb21-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">First Name</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"Sinead"</span>, <span class="st">"Patrick"</span>),</span>
+<span id="cb21-3"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Salary (€) 2019</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">32500</span>, <span class="dv">41000</span>),</span>
+<span id="cb21-4"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">% Bonus</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">8</span>)</span>
+<span id="cb21-5"><a href="" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb21-6"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-7"><a href="" aria-hidden="true" tabindex="-1"></a>messy_table <span class="sc">|&gt;</span></span>
+<span id="cb21-8"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clean_names</span>() <span class="sc">|&gt;</span></span>
+<span id="cb21-9"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">names</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "first_name"    "salary_2019"   "percent_bonus"</code></pre>
+</div>
+</div>
+</div>
+<div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="https://raw.githubusercontent.com/damien-dupre/img/main/key_movements.png" class="quarto-figure quarto-figure-center" style="width:5in"></p>
+<p><img data-src="https://raw.githubusercontent.com/allisonhorst/stats-illustrations/main/rstats-artwork/janitor_clean_names.png" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
 </figure>
 </div>
 </div>
 </div>
+<div style="font-size: 55%; text-align: center; color: #555;">
+<p>Artwork by <span class="citation" data-cites="allison_horst">@allison_horst</span></p>
 </div>
 </div>
 </div>
 </section>
-<section id="extension" class="slide level2">
-<h2>Extension</h2>
-<p><strong>Extension = Create a new column</strong></p>
-
-<img data-src="https://raw.githubusercontent.com/damien-dupre/img/main/extension_img.png" class="quarto-figure quarto-figure-center r-stretch"><p>In MS Excel:</p>
-<ul>
-<li>First row is row name (name convention)</li>
-<li>Second row is the function (starts with = sign)</li>
-<li>Following rows are applying the function (double click bottom right corner of the cell)</li>
-</ul>
+<section id="extension-mutate" class="slide level2 smaller">
+<h2>1. Extension: mutate()</h2>
+<p><strong>Extension = Create a new column</strong> (replaces typing formulas and dragging down cells in Excel).</p>
+<div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 1.2rem; align-items: center;">
+<div>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="" aria-hidden="true" tabindex="-1"></a>organisation_beta <span class="sc">|&gt;</span></span>
+<span id="cb23-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb23-3"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="at">salary_k =</span> salary <span class="sc">/</span> <span class="dv">1000</span>,</span>
+<span id="cb23-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="at">pay_band =</span> <span class="fu">if_else</span>(salary <span class="sc">&gt;=</span> <span class="dv">30000</span>, <span class="st">"high"</span>, <span class="st">"low"</span>)</span>
+<span id="cb23-5"><a href="" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb23-6"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(employee, salary, salary_k, pay_band) <span class="sc">|&gt;</span></span>
+<span id="cb23-7"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 4
+  employee salary salary_k pay_band
+     &lt;dbl&gt;  &lt;dbl&gt;    &lt;dbl&gt; &lt;chr&gt;   
+1        1 28877.     28.9 low     
+2        2 29597.     29.6 low     
+3        3 29533.     29.5 low     
+4        4 30780.     30.8 high    </code></pre>
+</div>
+</div>
+</div>
+<div>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="https://raw.githubusercontent.com/allisonhorst/stats-illustrations/main/rstats-artwork/dplyr_mutate.png" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<div style="font-size: 55%; text-align: center; color: #555;">
+<p>Artwork by <span class="citation" data-cites="allison_horst">@allison_horst</span></p>
+</div>
+</div>
+</div>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Useful helpers inside <code>mutate()</code></strong></p>
+</div>
+<div class="callout-content">
+<p>Arithmetic (<code>+ - * /</code>), conditions (<code>if_else()</code>, <code>case_when()</code>), reverse-coding (<code>6 - q4</code> or <code>8 - q5</code>), and text tools (<code>str_c()</code>, <code>str_sub()</code>).</p>
+</div>
+</div>
+</div>
 </section>
-<section id="excel-functions" class="slide level2">
-<h2>Excel Functions</h2>
-<h4 id="for-numeric-values">For numeric values</h4>
-<ul>
-<li>Numeric operator ( + - / *)</li>
-<li>$ (freeze row and/or column)</li>
-<li>COUNT(), MIN(), MAX(), SUM(), AVERAGE (), STDEV()</li>
-</ul>
-<h4 id="for-character-strings">For character strings</h4>
-<ul>
-<li>LEFT()</li>
-<li>CONCAT()</li>
-</ul>
-<h4 id="extra-function">Extra function</h4>
-<ul>
-<li>IF(condition, value if true, value if false)</li>
-<li>IFS(condition 1, value if 1 true, condition 2, value if 2 true, …)</li>
-</ul>
-</section>
-<section id="reduction" class="slide level2">
-<h2>Reduction</h2>
-<p><strong>Reduction = Keep only certain values</strong></p>
-
-<img data-src="https://raw.githubusercontent.com/damien-dupre/img/main/reduction_img.png" class="quarto-figure quarto-figure-center r-stretch"><p>In MS Excel:</p>
-<ul>
-<li>Select header row</li>
-<li>In Data tab, use Filter</li>
-<li>Click the drop-down arrow for the column you want to filter</li>
-<li>Choose values to filter</li>
-</ul>
-</section>
-<section id="excel-filters" class="slide level2">
-<h2>Excel Filters</h2>
+<section id="reduction-filter-select" class="slide level2 smaller">
+<h2>2. Reduction: filter() &amp; select()</h2>
+<p><strong>Reduction = Keep only certain rows (<code>filter</code>) or columns (<code>select</code>).</strong></p>
+<div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 1.2rem; align-items: center;">
+<div>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="" aria-hidden="true" tabindex="-1"></a>organisation_beta <span class="sc">|&gt;</span></span>
+<span id="cb25-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(location <span class="sc">==</span> <span class="st">"Ireland"</span>, salary <span class="sc">&gt;</span> <span class="dv">30000</span>) <span class="sc">|&gt;</span></span>
+<span id="cb25-3"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(employee, gender, location, salary, js_score)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 5
+  employee gender location salary js_score
+     &lt;dbl&gt; &lt;chr&gt;  &lt;chr&gt;     &lt;dbl&gt;    &lt;dbl&gt;
+1        4 female Ireland  30780.     9.48
+2       11 male   Ireland  31516.    10   
+3       14 male   Ireland  30124.     7.43
+4       16 male   Ireland  30380.     7.77</code></pre>
+</div>
+</div>
+</div>
+<div>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="https://raw.githubusercontent.com/allisonhorst/stats-illustrations/main/rstats-artwork/dplyr_filter.jpg" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<div style="font-size: 55%; text-align: center; color: #555;">
+<p>Artwork by <span class="citation" data-cites="allison_horst">@allison_horst</span></p>
+</div>
+</div>
+</div>
 <div class="callout callout-important callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>Warning</strong></p>
+<p><strong>Watch out for <code>==</code> and quotes</strong></p>
 </div>
 <div class="callout-content">
-<ul>
-<li>Rows already filtered have a row index are coloured in blue</li>
-<li>Copy-Paste filtered table in a new document if you want to work only on these values</li>
-</ul>
+<p>Use <code>==</code> (double equals) to test equality, and quotes around text values (<code>location == "Ireland"</code>). Common operators: <code>!=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&amp;</code> (and), <code>|</code> (or), <code>%in%</code>.</p>
 </div>
 </div>
 </div>
-
-<img data-src="https://www.excel-easy.com/data-analysis/images/filter/filter-result.png" class="r-stretch quarto-figure-center"><p class="caption">Example of data filtered buy the column Country to keep only values corresponding to USA</p></section>
-<section id="direction" class="slide level2">
-<h2>Direction</h2>
-<p><strong>Direction = Arrange Row Order</strong></p>
-<div class="quarto-layout-panel" data-layout="[1,1]">
-<div class="quarto-layout-row">
-<div id="first-column" class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<p>In MS Excel:</p>
-<ul>
-<li>Select table</li>
-<li>In Data tab, use Sort</li>
-<li>Choose column to sort and how to sort</li>
-</ul>
+</section>
+<section id="direction-arrange" class="slide level2 smaller">
+<h2>3. Direction: arrange()</h2>
+<p><strong>Direction = Arrange row order.</strong> Use <code>arrange(salary)</code> for ascending order and <code>arrange(desc(salary))</code> for descending order.</p>
+<div style="display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 1.2rem; align-items: center;">
+<div>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="" aria-hidden="true" tabindex="-1"></a>organisation_beta <span class="sc">|&gt;</span></span>
+<span id="cb27-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(js_score)) <span class="sc">|&gt;</span></span>
+<span id="cb27-3"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(employee, location, salary, js_score) <span class="sc">|&gt;</span></span>
+<span id="cb27-4"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 4
+  employee location  salary js_score
+     &lt;dbl&gt; &lt;chr&gt;      &lt;dbl&gt;    &lt;dbl&gt;
+1       11 Ireland   31516.    10   
+2        4 Ireland   30780.     9.48
+3        9 Australia 31369.     9.03
+4        5 France    29917.     8.88</code></pre>
 </div>
-<div id="second-column" class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+</div>
+</div>
+<div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="https://raw.githubusercontent.com/damien-dupre/img/main/direction_img.png" class="quarto-figure quarto-figure-center"></p>
+<p><img data-src="https://raw.githubusercontent.com/damien-dupre/img/main/direction_img.png" class="quarto-figure quarto-figure-center" style="width:95.0%"></p>
 </figure>
 </div>
 </div>
 </div>
 </div>
 </div>
-</div>
-<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>Warning</strong></p>
+<p><strong>Rows stay aligned</strong></p>
 </div>
 <div class="callout-content">
-<ul>
-<li>Be careful of taking into account all the table (all rows &amp; all columns)</li>
-<li>Double check if all columns changed!</li>
-</ul>
+<p>In Excel, sorting one column by mistake breaks the alignment across rows. In R, <code>arrange()</code> always moves complete rows together.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="aggregation" class="slide level2">
-<h2>Aggregation</h2>
-<p><strong>Aggregation = Summary of Column</strong></p>
-<p>In MS Excel:</p>
-<ul>
-<li>Simple = use function at the end of a table</li>
-<li>Complex = use pivot table</li>
-</ul>
-
-<img data-src="https://raw.githubusercontent.com/damien-dupre/img/main/aggregation_img.png" class="quarto-figure quarto-figure-center r-stretch"></section>
-<section id="pivot-table-in-excel" class="slide level2">
-<h2>Pivot Table in Excel</h2>
-<ol type="1">
-<li>Select data</li>
-<li>In Insert, use Pivot Table</li>
-<li>Drag columns to sort by row/column</li>
-<li>Choose value column to be aggregated</li>
-<li>Choose type of aggregation</li>
-</ol>
-<p>If you want to use the Pivot Table for further analysis:</p>
-<ul>
-<li>Copy-Paste it in another document</li>
-<li>Paste as value (removes dynamic link)</li>
-</ul>
+<section id="aggregation-group_by-summarise" class="slide level2 smaller">
+<h2>4. Aggregation: group_by &amp; summarise</h2>
+<p><strong>Aggregation = Summary of columns by group</strong> (replaces Excel Pivot Tables, with no need to copy and paste as values).</p>
+<div style="display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 1.2rem; align-items: center;">
+<div>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="" aria-hidden="true" tabindex="-1"></a>organisation_beta <span class="sc">|&gt;</span></span>
+<span id="cb29-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(location) <span class="sc">|&gt;</span></span>
+<span id="cb29-3"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb29-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">n</span>(),</span>
+<span id="cb29-5"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_salary =</span> <span class="fu">mean</span>(salary, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb29-6"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_js =</span> <span class="fu">mean</span>(js_score, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb29-7"><a href="" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 4
+  location      n mean_salary mean_js
+  &lt;chr&gt;     &lt;int&gt;       &lt;dbl&gt;   &lt;dbl&gt;
+1 Australia     8      29696.    6.21
+2 France        6      29758.    6.27
+3 Ireland       6      30376.    8.16</code></pre>
+</div>
+</div>
+</div>
+<div>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="https://raw.githubusercontent.com/damien-dupre/img/main/aggregation_img.png" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Multiple groups &amp; missing values</strong></p>
+</div>
+<div class="callout-content">
+<p>Pass several variables to <code>group_by(gender, location)</code> for cross-tab summaries. Include <code>na.rm = TRUE</code> when a column may contain <code>NA</code>.</p>
+</div>
+</div>
+</div>
 </section>
-<section id="combination" class="slide level2">
-<h2>Combination</h2>
-<p><strong>Combination = Join two tables</strong></p>
-<p>In MS Excel:</p>
-<ul>
-<li>One Column = vlookup function</li>
-<li>Multiple Columns = Power Query (Windows only)</li>
-</ul>
-
-<img data-src="https://raw.githubusercontent.com/damien-dupre/img/main/combination_img.png" class="quarto-figure quarto-figure-center r-stretch"><p><code>=VLOOKUP(value, table, col_index, [range_lookup])</code></p>
-<ul>
-<li><strong>value</strong>: Value to look for in the first column of a table</li>
-<li><strong>table</strong>: Table from which to retrieve a value</li>
-<li><strong>col_index</strong>: Column in the table from which to retrieve a value</li>
-<li><strong>range_lookup</strong>: TRUE = approximate vs.&nbsp;FALSE = exact match</li>
-</ul>
+<section id="from-aggregation-to-visualisation-in" class="slide level2 smaller">
+<h2>From Aggregation to Visualisation in <i class="fa-brands fa-r-project" aria-label="r-project"></i></h2>
+<p>Because your summary is an <i class="fa-brands fa-r-project" aria-label="r-project"></i> data frame, plotting group averages with <code>ggplot2</code> takes a few lines of code:</p>
+<div style="display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 1.2rem; align-items: center;">
+<div>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="" aria-hidden="true" tabindex="-1"></a>organisation_beta <span class="sc">|&gt;</span></span>
+<span id="cb31-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(location) <span class="sc">|&gt;</span></span>
+<span id="cb31-3"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb31-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_js =</span> <span class="fu">mean</span>(js_score),</span>
+<span id="cb31-5"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_js =</span> <span class="fu">sd</span>(js_score)</span>
+<span id="cb31-6"><a href="" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb31-7"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> location, <span class="at">y =</span> mean_js)) <span class="sc">+</span></span>
+<span id="cb31-8"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#23373b"</span>, <span class="at">width =</span> <span class="fl">0.55</span>) <span class="sc">+</span></span>
+<span id="cb31-9"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_errorbar</span>(</span>
+<span id="cb31-10"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">ymin =</span> mean_js <span class="sc">-</span> sd_js, <span class="at">ymax =</span> mean_js <span class="sc">+</span> sd_js),</span>
+<span id="cb31-11"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="at">width =</span> <span class="fl">0.15</span></span>
+<span id="cb31-12"><a href="" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb31-13"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Mean Job Satisfaction (± 1 SD)"</span>) <span class="sc">+</span></span>
+<span id="cb31-14"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="lecture_3_files/figure-revealjs/unnamed-chunk-61-1.png" class="quarto-figure quarto-figure-center" width="480"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="combination-left_join" class="slide level2 smaller">
+<h2>5. Combination: left_join()</h2>
+<p><strong>Combination = Join two tables using a shared key column</strong> (replaces <code>VLOOKUP(..., FALSE)</code>, works with any column order, and brings all matching columns at once).</p>
+<div style="display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 1.2rem; align-items: center;">
+<div>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="" aria-hidden="true" tabindex="-1"></a>organisation_alpha <span class="sc">|&gt;</span></span>
+<span id="cb32-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(employee_code, gender, location, salary_2019) <span class="sc">|&gt;</span></span>
+<span id="cb32-3"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(salary_2017, <span class="at">by =</span> <span class="st">"employee_code"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb32-4"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 5
+  employee_code gender location salary_2019 salary_2017
+  &lt;chr&gt;         &lt;chr&gt;  &lt;chr&gt;          &lt;dbl&gt;       &lt;dbl&gt;
+1 0EWwT         Male   Ireland       32577.      30949.
+2 UZQso         Female Ireland       43796.         NA 
+3 A1xvL         Female Ireland        5813.      22636.
+4 4iWko         Female Ireland       11107.       9442.</code></pre>
+</div>
+</div>
+</div>
+<div>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="https://raw.githubusercontent.com/gadenbuie/tidyexplain/main/images/left-join.gif" class="quarto-figure quarto-figure-center" style="width:92.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<div style="font-size: 55%; text-align: center; color: #555;">
+<p>Animation by Garrick Aden-Buie (tidyexplain)</p>
+</div>
+</div>
+</div>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Missing matches become <code>NA</code></strong></p>
+</div>
+<div class="callout-content">
+<p>Just like <code>#N/A</code> in exact-match <code>VLOOKUP</code>, unmatched IDs receive <code>NA</code>. Check how many did not match with <code>sum(is.na(joined_data$salary_2017))</code>.</p>
+</div>
+</div>
+</div>
 </section></section>
 <section>
 <section id="demonstration" class="title-slide slide level1 center" data-background="#43464B">
 <h1>Demonstration</h1>
 
 </section>
-<section id="your-turn-2" class="slide level2" data-background="#43464B">
-<h2><i class="fa-solid fa-screwdriver-wrench" aria-label="screwdriver-wrench"></i>️ Your Turn!</h2>
-<p>On the module Loop page, got to “Lecture Data” and download the document called “organisation_alpha.xls”</p>
+<section id="your-turn-step-1-load-the-excel-file" class="slide level2 smaller" data-background="#43464B">
+<h2><i class="fa-solid fa-screwdriver-wrench" aria-label="screwdriver-wrench"></i>️ Your Turn! Step 1: Load the Excel File</h2>
 <ol type="1">
-<li><strong>Extension</strong>: Create a new variable/column which is the average response to all the questions from the survey for each employee (q1 to q9)</li>
-<li><strong>Reduction</strong>: Filter employee’s 2019 salary to keep only employees with a salary higher than 30k</li>
-<li><strong>Aggregation</strong>: Calculate the average salary by gender and by location</li>
-<li><strong>Combination</strong>: Using the VLOOKUP function, add to the table a column corresponding to the 2017 salary located in the 2nd sheet</li>
+<li><strong>Download the file</strong>: On Loop, go to <strong>Lecture Data</strong> and download <code>organisation_alpha.xlsx</code> to your computer.</li>
+<li><strong>Upload it to Posit Cloud</strong>: In the <strong>bottom-right pane</strong> (<strong>Files</strong> tab), click <strong>Upload</strong>, pick <code>organisation_alpha.xlsx</code>, and click <strong>OK</strong>.</li>
+<li><strong>Copy and run</strong>: Hover over the code below to copy it, paste it at the <strong>bottom of your R script</strong>, highlight all lines, and press <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Enter</kbd>:</li>
 </ol>
 <div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="" aria-hidden="true" tabindex="-1"></a>employees <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"organisation_alpha.xlsx"</span>, <span class="at">sheet =</span> <span class="st">"list_employees_2020"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb34-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>js_score, <span class="sc">-</span>salary_2017)</span>
+<span id="cb34-3"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-4"><a href="" aria-hidden="true" tabindex="-1"></a>salary_2017 <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"organisation_alpha.xlsx"</span>, <span class="at">sheet =</span> <span class="st">"salary_2017"</span>)</span>
+<span id="cb34-5"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-6"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(employees)</span>
+<span id="cb34-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(salary_2017)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div style="max-width: 72%; font-size: 88%;">
+<ol start="4" type="1">
+<li><strong>Check the top-right Environment pane</strong>: you should see <code>employees</code> (18 rows, 20 columns) and <code>salary_2017</code> (700 rows, 2 columns).</li>
+</ol>
+</div>
+<div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div class="countdown" id="timer_e6bca948" data-warn-when="60" data-update-every="1" tabindex="0" style="top:0;right:0;">
+<div class="countdown" id="timer_0abb0839" data-warn-when="60" data-update-every="1" tabindex="0" style="right:0.5em;bottom:0em;">
 <div class="countdown-controls"><button class="countdown-bump-down">−</button><button class="countdown-bump-up">+</button></div>
-<code class="countdown-time"><span class="countdown-digits minutes">15</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
-</div>
-</div>
-</div>
-</section></section>
-<section>
-<section id="extra-analytic-tips" class="title-slide slide level1 center">
-<h1>Extra Analytic Tips</h1>
-
-</section>
-<section id="tidy-data" class="slide level2">
-<h2>Tidy Data</h2>
-<ul>
-<li>Each variable has its own column</li>
-<li>Each observation is placed in its own row</li>
-<li>Each value is placed in its own cell</li>
-</ul>
-
-<img data-src="https://raw.githubusercontent.com/damien-dupre/img/main/tidy_full.png" class="quarto-figure quarto-figure-center r-stretch"></section>
-<section id="long-or-wide" class="slide level2">
-<h2>Long or Wide?</h2>
-<h3 id="long-format">Long Format</h3>
-
-<img data-src="https://raw.githubusercontent.com/damien-dupre/img/main/long_table.png" class="quarto-figure quarto-figure-center r-stretch"></section>
-<section id="long-or-wide-1" class="slide level2">
-<h2>Long or Wide?</h2>
-<h3 id="wide-format">Wide Format</h3>
-
-<img data-src="https://raw.githubusercontent.com/damien-dupre/img/main/wide_table.png" class="quarto-figure quarto-figure-center r-stretch"></section>
-<section id="long-or-wide-2" class="slide level2">
-<h2>Long or Wide?</h2>
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="https://raw.githubusercontent.com/damien-dupre/img/main/long_or_wide.png" class="quarto-figure quarto-figure-center"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="https://raw.githubusercontent.com/damien-dupre/img/main/long_and_wide.png" class="quarto-figure quarto-figure-center"></p>
-</figure>
+<code class="countdown-time"><span class="countdown-digits minutes">05</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
 </div>
 </div>
 </div>
 </section>
-<section id="reshape-table-in-excel" class="slide level2">
-<h2>Reshape Table in Excel</h2>
-<p>In Data tab:</p>
+<section id="your-turn-with-ai-step-2-transform" class="slide level2 smaller" data-background="#43464B">
+<h2><i class="fa-solid fa-robot" aria-label="robot"></i> Your Turn with AI! Step 2: Transform</h2>
 <ol type="1">
-<li>Get Data/New Query&gt; From File &gt; From [Workbook/CSV]</li>
-<li>Select your file &gt; Edit</li>
-<li>Select columns to be reshaped</li>
-<li>Transform</li>
+<li><strong>Copy both summaries</strong>: In the <strong>bottom-left Console</strong>, highlight both <code>glimpse()</code> outputs (<code>employees</code> and <code>salary_2017</code>) and press <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>C</kbd>.</li>
+<li><strong>Ask your AI assistant</strong>: Open ChatGPT, Claude, or Gemini and send this prompt (replace the bracketed line with what you copied):</li>
 </ol>
-<ul>
-<li>Pivot Columns: from long table to wide table</li>
-<li>Unpivot Columns: from wide to long table</li>
-</ul>
-</section></section>
-<section>
-<section id="demonstration-1" class="title-slide slide level1 center" data-background="#43464B">
-<h1>Demonstration</h1>
-
-</section>
-<section id="repeat-action-automatically" class="slide level2">
-<h2>Repeat Action Automatically</h2>
-<p>In Excel, the Macro button allows to record a sequence of actions and to reproduce these actions:</p>
-<ul>
-<li>VBA Code automatically recorded</li>
-<li>Useful to process similar data files</li>
-</ul>
-<p>Recording a Macro:</p>
-<ol type="1">
-<li>View Tab</li>
-<li>Use Macros &gt; Record Macro</li>
-<li>Do your actions</li>
-<li>Save the macro with a keyboard shortcut</li>
-<li>Use the macro again to reproduce your actions</li>
+<pre class="text"><code>Write simple R code using tidyverse and psych (already loaded) with |&gt; and short comments.
+Here are glimpse(employees) and glimpse(salary_2017):
+[paste both glimpse() outputs here]
+1. Check reliability of q1 to q9 with alpha(..., check.keys = TRUE), reverse the
+   negatively coded items (6 - item), and create survey_score as their average.
+2. Filter employees with salary_2019 &gt; 30000 and count how many remain.
+3. Calculate the average salary_2019 by gender and location.
+4. Join salary_2017 onto employees by employee_code and count NA values in salary_2017.</code></pre>
+<ol start="3" type="1">
+<li><strong>Paste and run</strong>: Paste the AI’s code at the <strong>bottom of your R script</strong>, highlight it, and press <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Enter</kbd>.</li>
 </ol>
-</section>
-<section id="your-turn-3" class="slide level2" data-background="#43464B">
-<h2><i class="fa-solid fa-screwdriver-wrench" aria-label="screwdriver-wrench"></i>️ Your Turn!</h2>
-<p>Researchers are measuring how good at chess are LLM Algorithms (ChatGPT, Gemini, …), they want to test the following hypotheses:</p>
-<p><code>H1: The average number of move to win at a chess game is different for at least 1 of the LLM Algorithms</code></p>
-<p><strong>Reshape the datafile “chess_llm.csv” to have 1 predictor variable called “llm_algorithm” and 1 outcome variable called n_moves_to_win”</strong></p>
+<div style="max-width: 72%; font-size: 88%;">
+<ol start="4" type="1">
+<li><strong>Self-check</strong>: Did you get <strong>alpha = 0.85</strong>, <strong>11</strong> employees above 30,000, and <strong>4</strong> <code>NA</code> values?</li>
+</ol>
+</div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div class="countdown" id="timer_9f7cba22" data-warn-when="60" data-update-every="1" tabindex="0" style="right:0;bottom:0;">
+<div class="countdown" id="timer_eb7f1b2f" data-warn-when="60" data-update-every="1" tabindex="0" style="right:0.5em;bottom:0em;">
 <div class="countdown-controls"><button class="countdown-bump-down">−</button><button class="countdown-bump-up">+</button></div>
 <code class="countdown-time"><span class="countdown-digits minutes">10</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
 </div>
 </div>
 </div>
+</section>
+<section id="reshape-tables-in-r" class="slide level2 smaller">
+<h2>Reshape Tables in R</h2>
+<p><code>pivot_longer()</code> and <code>pivot_wider()</code> replace Excel’s Power Query and work the same way on Windows, macOS, and Posit Cloud.</p>
+<div style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.2rem; align-items: center;">
+<div>
+<p><strong>Wide <i class="fa-solid fa-arrow-right" aria-label="arrow-right"></i> Long (<code>pivot_longer()</code>)</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="" aria-hidden="true" tabindex="-1"></a>salaries_long <span class="ot">&lt;-</span> organisation_alpha <span class="sc">|&gt;</span></span>
+<span id="cb36-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(employee_code, gender, salary_2018, salary_2019) <span class="sc">|&gt;</span></span>
+<span id="cb36-3"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
+<span id="cb36-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="fu">c</span>(salary_2018, salary_2019),</span>
+<span id="cb36-5"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">"year"</span>,</span>
+<span id="cb36-6"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">"salary"</span></span>
+<span id="cb36-7"><a href="" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>Long <i class="fa-solid fa-arrow-right" aria-label="arrow-right"></i> Wide (<code>pivot_wider()</code>)</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="" aria-hidden="true" tabindex="-1"></a>salaries_wide <span class="ot">&lt;-</span> salaries_long <span class="sc">|&gt;</span></span>
+<span id="cb37-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(</span>
+<span id="cb37-3"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_from =</span> year,</span>
+<span id="cb37-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_from =</span> salary</span>
+<span id="cb37-5"><a href="" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="https://raw.githubusercontent.com/gadenbuie/tidyexplain/main/images/tidyr-pivoting.gif" class="quarto-figure quarto-figure-center" style="width:65.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<div style="font-size: 55%; text-align: center; color: #555;">
+<p>Animation by Garrick Aden-Buie (tidyexplain)</p>
+</div>
+</div>
+</div>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Column names with spaces or hyphens</strong></p>
+</div>
+<div class="callout-content">
+<p>If a column name contains <code>-</code> or spaces (such as <code>GPT-3</code>), wrap it in backticks (<code>`GPT-3`</code>). Using <strong><code>snake_case</code></strong> avoids this.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="why-tidy-data-pay-off-in-lecture-4" class="slide level2 smaller">
+<h2>Why Tidy Data Pay Off in Lecture 4</h2>
+<p>Once <code>chess_llm.csv</code> is cleaned and pivoted to long format, plotting all 6 LLM algorithms and fitting a linear model (<code>lm(n_moves_to_win ~ llm_algorithm)</code>) both work directly:</p>
+
+<img data-src="lecture_3_files/figure-revealjs/unnamed-chunk-70-1.png" class="quarto-figure quarto-figure-center r-stretch" width="912"></section>
+<section id="save-and-repeat-with-an-r-script" class="slide level2">
+<h2>Save and Repeat with an R Script</h2>
+<p>Usually, <strong>only your <code>.R</code> script needs to be saved</strong>, because running it reproduces every cleaned table and result (replacing Excel VBA Macros):</p>
+<ul>
+<li><strong>Repeatable</strong>: run the same script whenever new data arrive</li>
+<li><strong>Readable</strong>: you and peer reviewers can inspect every step</li>
+<li><strong>Shareable</strong>: include the script with your paper</li>
+</ul>
+<p>To export a cleaned dataset to a new file (never overwrite the raw file):</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(employees_clean, <span class="st">"employees_clean.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="learning-resources-for" class="slide level2">
+<h2>Learning Resources for <i class="fa-brands fa-r-project" aria-label="r-project"></i></h2>
+<p>Free learning resources to bookmark:</p>
+<ul>
+<li><a href="https://r-primers.andrewheiss.com/"><strong>R Primers</strong></a> by Andrew Heiss: interactive in-browser R exercises</li>
+<li><a href="https://r4ds.hadley.nz/"><strong>R for Data Science (2nd ed.)</strong></a> by Wickham, Çetinkaya-Rundel &amp; Grolemund</li>
+<li><a href="https://moderndive.com/v2/"><strong>A ModernDive into R and the tidyverse</strong></a> by Ismay &amp; Kim</li>
+<li><a href="https://posit.co/resources/cheatsheets/"><strong>Posit Cheatsheets</strong></a> (<code>dplyr</code>, <code>tidyr</code>, <code>readr</code>)</li>
+<li><a href="https://www.bigbookofr.com/"><strong>Big Book of R</strong></a>: directory of free R books</li>
+</ul>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>What comes next (Lecture 4)</strong></p>
+</div>
+<div class="callout-content">
+<p>In Lecture 4, we will use Posit Cloud and R to fit our first <strong>General Linear Model</strong> (<code>lm()</code>) and test hypotheses.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="homework-exercise" class="slide level2 smaller" data-background="#43464B">
+<h2><i class="fa-solid fa-house" aria-label="house"></i> Homework Exercise</h2>
+<p>Researchers are testing how good LLM algorithms (<code>GPT-3</code>, <code>GPT-3.5</code>, <code>GPT-4</code>, <code>Gemini</code>, <code>LLaMA</code>, <code>Claude</code>) are at chess:</p>
+<blockquote>
+<p><code>H1: The average number of moves to win at a chess game is different for at least 1 of the LLM algorithms</code></p>
+</blockquote>
+<p>Download <code>chess_llm.csv</code> from Loop (<strong>Lecture Data</strong>), upload it to Posit Cloud, and run <code>glimpse(chess_llm)</code>. <em>(Look closely at the column names: there are two data quality issues.)</em></p>
+<p>With AI’s support, write a reproducible R script (<code>chess_homework.R</code>) to:</p>
+<ol type="1">
+<li><strong>Clean</strong> the table (drop the unnamed 9th column and fix the <code>attemps</code> column name)</li>
+<li><strong>Reshape</strong> it into long format with 1 predictor column <code>llm_algorithm</code> and 1 outcome column <code>n_moves_to_win</code></li>
+<li><strong>Summarise</strong> the average <code>n_moves_to_win</code> per <code>llm_algorithm</code>, sorted from lowest to highest</li>
+<li><strong>Export</strong> the reshaped table as <code>chess_llm_long.csv</code></li>
+</ol>
+<p>Send me your <code>.R</code> script and your summary table by email at <a href="mailto:damien.dupre@dcu.ie">damien.dupre@dcu.ie</a> <strong>before the next lecture</strong>.</p>
 </section>
 <section id="section" class="slide level2" data-background="#43464B">
 <h2></h2>
@@ -1078,6 +2039,7 @@ Damien Dupré | DCU Business School
   <script src="lecture_3_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
   <script src="lecture_3_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
   <script src="lecture_3_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="lecture_3_files/libs/revealjs/plugin/copy-code/copycode.js"></script>
   <script src="lecture_3_files/libs/revealjs/plugin/quarto-support/support.js"></script>
   
 
@@ -1100,6 +2062,7 @@ Damien Dupré | DCU Business School
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
 'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'copycode': {"button":"hover","display":"text","text":{"copy":"Copy","copied":"Copied!"},"plaintextonly":true,"timeout":1000,"style":{"copybg":"orange","copiedbg":"green","copycolor":"black","copiedcolor":"white","copyborder":"","copiedborder":"","scale":1,"offset":0,"radius":0},"tooltip":true,"iconsvg":{"copy":"","copied":""},"csspath":"","clipboardjspath":""},
 'smaller': false,
  
         // Display controls in the bottom right corner
@@ -1270,7 +2233,7 @@ Damien Dupré | DCU Business School
         },
 
         // reveal.js plugins
-        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, CopyCode, QuartoSupport,
 
           RevealMath,
           RevealNotes,
